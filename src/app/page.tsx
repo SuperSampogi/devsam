@@ -42,25 +42,40 @@ const socialGlyphs: Record<string, string> = {
   instagram: "IG",
 };
 
+const serviceColors: Record<string, { tile: string; dot: string }> = {
+  globe: { tile: "bg-blue-600/10 text-blue-700 group-hover:bg-blue-600", dot: "bg-blue-600" },
+  refresh: { tile: "bg-teal-600/10 text-teal-700 group-hover:bg-teal-600", dot: "bg-teal-600" },
+  wrench: { tile: "bg-violet-600/10 text-violet-700 group-hover:bg-violet-600", dot: "bg-violet-600" },
+  code: { tile: "bg-amber-600/10 text-amber-700 group-hover:bg-amber-600", dot: "bg-amber-600" },
+};
+
 function SectionHeading({
   eyebrow,
   title,
   accent,
   description,
+  dark = false,
+  eyebrowClassName,
+  accentClassName = "text-accent",
 }: {
   eyebrow: string;
   title: string;
   accent?: string;
   description?: string;
+  dark?: boolean;
+  eyebrowClassName?: string;
+  accentClassName?: string;
 }) {
   return (
     <div className="max-w-3xl" data-reveal>
-      <p className="font-mono text-xs font-semibold uppercase tracking-[0.22em] text-accent">{eyebrow}</p>
-      <h2 className="mt-3 text-4xl font-bold leading-[1.05] tracking-tight sm:text-5xl">
+      <p className={`font-mono text-xs font-semibold uppercase tracking-[0.22em] ${eyebrowClassName ?? (dark ? "text-sky-300" : "text-accent")}`}>
+        {eyebrow}
+      </p>
+      <h2 className={`mt-3 text-4xl font-bold leading-[1.05] tracking-tight sm:text-5xl ${dark ? "text-white" : ""}`}>
         {title}{" "}
-        {accent && <span className="font-serif-display font-normal italic text-accent">{accent}</span>}
+        {accent && <span className={`font-serif-display font-normal italic ${dark ? "text-sky-300" : accentClassName}`}>{accent}</span>}
       </h2>
-      {description && <p className="mt-4 text-lg leading-relaxed text-ink/65">{description}</p>}
+      {description && <p className={`mt-4 text-lg leading-relaxed ${dark ? "text-white/70" : "text-ink/65"}`}>{description}</p>}
     </div>
   );
 }
@@ -96,10 +111,11 @@ export default function Home() {
 
       <main>
         {/* ───────────────────────── Hero ───────────────────────── */}
-        <section className="relative overflow-hidden pt-[72px]">
+        <section className="relative overflow-hidden bg-[linear-gradient(180deg,#FFFEF8_0%,#F5F6FF_55%,#EDF6F4_100%)] pt-[72px]">
           <div className="bg-dots absolute inset-0 opacity-60" aria-hidden="true" />
-          <div className="absolute -top-32 right-[-10%] h-[480px] w-[480px] rounded-full bg-accent/15 blur-3xl" aria-hidden="true" />
-          <div className="absolute bottom-0 left-[-8%] h-[380px] w-[380px] rounded-full bg-violet-400/15 blur-3xl" aria-hidden="true" />
+          <div className="absolute -top-32 right-[-10%] h-[480px] w-[480px] rounded-full bg-blue-500/20 blur-3xl" aria-hidden="true" />
+          <div className="absolute bottom-0 left-[-8%] h-[380px] w-[380px] rounded-full bg-violet-400/20 blur-3xl" aria-hidden="true" />
+          <div className="absolute right-[28%] top-[42%] h-[300px] w-[300px] rounded-full bg-teal-300/20 blur-3xl" aria-hidden="true" />
 
           <div className="relative mx-auto grid max-w-7xl items-center gap-14 px-5 pb-20 pt-14 sm:px-8 lg:grid-cols-[1.05fr_0.95fr] lg:pb-28 lg:pt-24">
             <div>
@@ -191,23 +207,25 @@ export default function Home() {
         </section>
 
         {/* ───────────────────────── Marquee ───────────────────────── */}
-        <section className="overflow-hidden border-y border-ink/10 bg-white py-4" aria-label="Skills ticker">
+        <section className="overflow-hidden bg-ink py-4" aria-label="Skills ticker">
           <div className="animate-marquee flex w-max items-center gap-8 whitespace-nowrap pr-8">
             {[...marqueeSkills, ...marqueeSkills].map((skill, i) => (
-              <span key={`${skill}-${i}`} className="flex items-center gap-8 text-sm font-semibold text-ink/60">
+              <span key={`${skill}-${i}`} className="flex items-center gap-8 text-sm font-semibold text-white/75">
                 {skill}
-                <span className="h-1.5 w-1.5 rounded-full bg-accent" aria-hidden="true" />
+                <span className={`h-1.5 w-1.5 rounded-full ${["bg-sky-400", "bg-amber-400", "bg-emerald-400", "bg-violet-400"][i % 4]}`} aria-hidden="true" />
               </span>
             ))}
           </div>
         </section>
 
         {/* ───────────────────────── Work ───────────────────────── */}
-        <section id="work" className="scroll-mt-24">
+        <section id="work" className="scroll-mt-24 bg-[#F1F5FA]">
           <div className="mx-auto max-w-7xl px-5 py-24 sm:px-8">
             <div className="flex flex-wrap items-end justify-between gap-6">
               <SectionHeading
                 eyebrow="Selected Work"
+                eyebrowClassName="text-blue-700"
+                accentClassName="text-blue-700"
                 title="Built & updated"
                 accent="WordPress sites"
                 description="Real descriptions of the work I handled during my OJT and up to today. Replace each sample below with a real project link and screenshot in src/data/site.ts."
@@ -222,23 +240,23 @@ export default function Home() {
                 <article
                   key={project.title}
                   data-reveal
-                  className="group overflow-hidden rounded-[1.75rem] border border-ink/10 bg-white shadow-sm transition duration-300 hover:-translate-y-1.5 hover:shadow-[0_28px_60px_-20px_rgba(16,19,24,0.25)]"
+                  className="group overflow-hidden rounded-[1.75rem] border border-blue-900/10 bg-white shadow-sm transition duration-300 hover:-translate-y-1.5 hover:shadow-[0_28px_60px_-20px_rgba(30,64,175,0.35)]"
                 >
                   <BrowserMockup gradient={project.gradient} accent={project.accent} title={project.category} />
                   <div className="p-6 sm:p-7">
-                    <p className="font-mono text-[11px] font-semibold uppercase tracking-[0.16em] text-accent">{project.category}</p>
+                    <p className="font-mono text-[11px] font-semibold uppercase tracking-[0.16em] text-blue-700">{project.category}</p>
                     <h3 className="mt-2 text-xl font-bold tracking-tight sm:text-2xl">{project.title}</h3>
                     <p className="mt-3 leading-relaxed text-ink/65">{project.description}</p>
                     <ul className="mt-5 flex flex-wrap gap-2" aria-label="Deliverables">
                       {project.deliverables.map((item) => (
-                        <li key={item} className="rounded-full bg-ink/[0.05] px-3 py-1 text-xs font-semibold text-ink/70">
+                        <li key={item} className="rounded-full bg-blue-50 px-3 py-1 text-xs font-semibold text-blue-900/70">
                           {item}
                         </li>
                       ))}
                     </ul>
                     <a
                       href={project.link}
-                      className="mt-6 inline-flex items-center gap-1.5 text-sm font-semibold text-accent transition hover:gap-2.5"
+                      className="mt-6 inline-flex items-center gap-1.5 text-sm font-semibold text-blue-700 transition hover:gap-2.5"
                     >
                       View live project <ArrowUpRight className="h-4 w-4" />
                     </a>
@@ -250,10 +268,12 @@ export default function Home() {
         </section>
 
         {/* ───────────────────────── Services ───────────────────────── */}
-        <section id="services" className="scroll-mt-24 border-y border-ink/10 bg-white">
+        <section id="services" className="scroll-mt-24 border-y border-amber-900/10 bg-[#FFF8ED]">
           <div className="mx-auto max-w-7xl px-5 py-24 sm:px-8">
             <SectionHeading
               eyebrow="Services"
+              eyebrowClassName="text-amber-700"
+              accentClassName="text-amber-700"
               title="What I can do"
               accent="for your website"
               description="Straightforward WordPress help for businesses — new sites built properly, existing sites kept accurate."
@@ -261,13 +281,14 @@ export default function Home() {
             <div className="mt-14 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
               {services.map((service) => {
                 const Icon = serviceIcons[service.icon] ?? Globe;
+                const colors = serviceColors[service.icon] ?? serviceColors.globe;
                 return (
                   <article
                     key={service.title}
                     data-reveal
-                    className="group rounded-[1.5rem] border border-ink/10 bg-paper p-7 transition duration-300 hover:-translate-y-1.5 hover:border-accent/40 hover:shadow-[0_24px_50px_-20px_rgba(37,69,255,0.35)]"
+                    className="group rounded-[1.5rem] border border-amber-900/10 bg-white p-7 shadow-sm transition duration-300 hover:-translate-y-1.5 hover:shadow-[0_24px_50px_-20px_rgba(180,83,9,0.35)]"
                   >
-                    <span className="inline-flex h-12 w-12 items-center justify-center rounded-2xl bg-accent/10 text-accent transition group-hover:bg-accent group-hover:text-white">
+                    <span className={`inline-flex h-12 w-12 items-center justify-center rounded-2xl transition group-hover:text-white ${colors.tile}`}>
                       <Icon className="h-6 w-6" />
                     </span>
                     <h3 className="mt-5 text-lg font-bold tracking-tight">{service.title}</h3>
@@ -275,7 +296,7 @@ export default function Home() {
                     <ul className="mt-5 space-y-2">
                       {service.points.map((point) => (
                         <li key={point} className="flex items-start gap-2 text-sm text-ink/70">
-                          <span className="mt-[7px] h-1.5 w-1.5 shrink-0 rounded-full bg-accent" aria-hidden="true" />
+                          <span className={`mt-[7px] h-1.5 w-1.5 shrink-0 rounded-full ${colors.dot}`} aria-hidden="true" />
                           {point}
                         </li>
                       ))}
@@ -288,24 +309,27 @@ export default function Home() {
         </section>
 
         {/* ───────────────────────── Skills ───────────────────────── */}
-        <section id="skills" className="scroll-mt-24">
-          <div className="mx-auto max-w-7xl px-5 py-24 sm:px-8">
+        <section id="skills" className="relative scroll-mt-24 overflow-hidden bg-[#0B1220]">
+          <div className="absolute -top-40 left-[8%] h-[380px] w-[380px] rounded-full bg-blue-600/25 blur-3xl" aria-hidden="true" />
+          <div className="absolute -bottom-48 right-[4%] h-[420px] w-[420px] rounded-full bg-violet-600/20 blur-3xl" aria-hidden="true" />
+          <div className="relative mx-auto max-w-7xl px-5 py-24 sm:px-8">
             <SectionHeading
+              dark
               eyebrow="Skills & Stack"
               title="WordPress depth,"
               accent="modern breadth"
               description="My hands-on experience is WordPress — builds, content and contact updates. This portfolio itself is proof of the modern frameworks I now work with."
             />
             <div className="mt-14 grid gap-6 lg:grid-cols-3">
-              {skillGroups.map((group) => (
-                <article key={group.title} data-reveal className="rounded-[1.5rem] border border-ink/10 bg-white p-7 shadow-sm">
-                  <h3 className="text-lg font-bold tracking-tight">{group.title}</h3>
-                  <p className="mt-1.5 font-mono text-[11px] uppercase tracking-wider text-accent">{group.badge}</p>
+              {skillGroups.map((group, i) => (
+                <article key={group.title} data-reveal className="rounded-[1.5rem] border border-white/10 bg-white/[0.06] p-7 shadow-lg backdrop-blur transition duration-300 hover:-translate-y-1 hover:bg-white/[0.09]">
+                  <h3 className="text-lg font-bold tracking-tight text-white">{group.title}</h3>
+                  <p className={`mt-1.5 font-mono text-[11px] uppercase tracking-wider ${["text-sky-300", "text-violet-300", "text-amber-300"][i % 3]}`}>{group.badge}</p>
                   <ul className="mt-6 flex flex-wrap gap-2">
                     {group.skills.map((skill) => (
                       <li
                         key={skill}
-                        className="rounded-full border border-ink/10 bg-paper px-3.5 py-1.5 text-sm font-medium text-ink/75 transition hover:border-accent/50 hover:text-accent"
+                        className="rounded-full border border-white/15 bg-white/[0.07] px-3.5 py-1.5 text-sm font-medium text-white/80 transition hover:border-sky-300/60 hover:text-sky-200"
                       >
                         {skill}
                       </li>
@@ -318,30 +342,32 @@ export default function Home() {
         </section>
 
         {/* ───────────────────────── Experience ───────────────────────── */}
-        <section className="border-y border-ink/10 bg-white">
+        <section className="border-y border-emerald-900/10 bg-[#ECF6F0]">
           <div className="mx-auto grid max-w-7xl gap-14 px-5 py-24 sm:px-8 lg:grid-cols-[0.9fr_1.1fr]">
             <div>
               <SectionHeading
                 eyebrow="Journey"
+                eyebrowClassName="text-emerald-700"
+                accentClassName="text-emerald-700"
                 title="Fresh graduate,"
                 accent="real site experience"
                 description="A 4-year IT degree finished in 2026 — paired with hands-on WordPress work from my OJT that continues to this day. That combination is exactly what small businesses need: someone current, careful, and easy to work with."
               />
               <div data-reveal className="mt-9 flex flex-wrap gap-3">
-                <span className="inline-flex items-center gap-2 rounded-full bg-ink px-4 py-2 text-sm font-semibold text-white">
+                <span className="inline-flex items-center gap-2 rounded-full bg-emerald-800 px-4 py-2 text-sm font-semibold text-white shadow-sm">
                   <GraduationCap className="h-4 w-4" /> {site.degree} · {site.graduationDate}
                 </span>
-                <span className="inline-flex items-center gap-2 rounded-full border border-ink/15 px-4 py-2 text-sm font-semibold">
-                  <Briefcase className="h-4 w-4 text-accent" /> {site.role}
+                <span className="inline-flex items-center gap-2 rounded-full border border-emerald-900/20 bg-white/70 px-4 py-2 text-sm font-semibold">
+                  <Briefcase className="h-4 w-4 text-emerald-700" /> {site.role}
                 </span>
               </div>
             </div>
 
-            <ol className="relative space-y-0 border-l-2 border-ink/10 pl-8">
+            <ol className="relative space-y-0 border-l-2 border-emerald-900/15 pl-8">
               {timeline.map((item) => (
                 <li key={item.title} data-reveal className="relative pb-10 last:pb-0">
-                  <span className="absolute -left-[37px] top-1 h-4 w-4 rounded-full border-[3px] border-white bg-accent shadow" aria-hidden="true" />
-                  <p className="font-mono text-[11px] font-semibold uppercase tracking-[0.18em] text-accent">{item.period}</p>
+                  <span className="absolute -left-[37px] top-1 h-4 w-4 rounded-full border-[3px] border-[#ECF6F0] bg-emerald-600 shadow" aria-hidden="true" />
+                  <p className="font-mono text-[11px] font-semibold uppercase tracking-[0.18em] text-emerald-700">{item.period}</p>
                   <h3 className="mt-1.5 text-xl font-bold tracking-tight">{item.title}</h3>
                   <p className="mt-2 max-w-xl leading-relaxed text-ink/65">{item.text}</p>
                 </li>
@@ -351,7 +377,7 @@ export default function Home() {
         </section>
 
         {/* ───────────────────────── About ───────────────────────── */}
-        <section id="about" className="scroll-mt-24">
+        <section id="about" className="scroll-mt-24 bg-[#F4F1FB]">
           <div className="mx-auto grid max-w-7xl items-center gap-14 px-5 py-24 sm:px-8 lg:grid-cols-[0.85fr_1.15fr]">
             <div data-reveal className="relative mx-auto w-full max-w-[420px]">
               <div className="absolute -inset-4 rounded-[2.5rem] bg-gradient-to-br from-accent/20 via-violet-400/15 to-teal-300/20 blur-xl" aria-hidden="true" />
@@ -362,7 +388,7 @@ export default function Home() {
                     <p className="font-bold">{site.firstName} {site.lastName}</p>
                     <p className="text-sm text-ink/55">{site.role}</p>
                   </div>
-                  <span className="rounded-full bg-accent/10 px-3 py-1 font-mono text-[10px] font-semibold uppercase tracking-wider text-accent">
+                  <span className="rounded-full bg-violet-600/10 px-3 py-1 font-mono text-[10px] font-semibold uppercase tracking-wider text-violet-700">
                     Class of 2026
                   </span>
                 </div>
@@ -373,7 +399,7 @@ export default function Home() {
             </div>
 
             <div>
-              <SectionHeading eyebrow="About Me" title="Hi, I&apos;m" accent="Samuel" />
+              <SectionHeading eyebrow="About Me" eyebrowClassName="text-violet-700" accentClassName="text-violet-700" title="Hi, I&apos;m" accent="Samuel" />
               <div data-reveal className="mt-5 space-y-4 text-lg leading-relaxed text-ink/70">
                 <p>
                   I&apos;m <strong className="font-semibold text-ink">Samuel Ruther Ford T. Demetrio</strong>, a recent
@@ -398,8 +424,8 @@ export default function Home() {
                   ["Focus", "WordPress builds & updates"],
                   ["Also builds", "Next.js front-end pages"],
                 ].map(([label, value]) => (
-                  <li key={label} className="rounded-2xl border border-ink/10 bg-white px-5 py-4">
-                    <span className="block font-mono text-[10px] uppercase tracking-[0.16em] text-ink/45">{label}</span>
+                  <li key={label} className="rounded-2xl border border-violet-900/10 bg-white px-5 py-4 shadow-sm">
+                    <span className="block font-mono text-[10px] uppercase tracking-[0.16em] text-violet-700/70">{label}</span>
                     <span className="mt-1 block font-semibold">{value}</span>
                   </li>
                 ))}
@@ -409,13 +435,13 @@ export default function Home() {
         </section>
 
         {/* ───────────────────────── Process ───────────────────────── */}
-        <section className="border-y border-ink/10 bg-white">
+        <section className="border-y border-orange-900/10 bg-[#FFF4EC]">
           <div className="mx-auto max-w-7xl px-5 py-24 sm:px-8">
-            <SectionHeading eyebrow="Process" title="Simple, clear," accent="no surprises" />
+            <SectionHeading eyebrow="Process" eyebrowClassName="text-orange-700" accentClassName="text-orange-600" title="Simple, clear," accent="no surprises" />
             <div className="mt-14 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
-              {processSteps.map((step) => (
-                <article key={step.step} data-reveal className="rounded-[1.5rem] border border-ink/10 bg-paper p-7">
-                  <p className="font-serif-display text-5xl italic text-accent/80">{step.step}</p>
+              {processSteps.map((step, i) => (
+                <article key={step.step} data-reveal className="rounded-[1.5rem] border border-orange-900/10 bg-white p-7 shadow-sm">
+                  <p className={`font-serif-display text-5xl italic ${["text-orange-600", "text-teal-600", "text-blue-600", "text-violet-600"][i % 4]}`}>{step.step}</p>
                   <h3 className="mt-4 text-lg font-bold">{step.title}</h3>
                   <p className="mt-2 text-[15px] leading-relaxed text-ink/65">{step.text}</p>
                 </article>
@@ -425,18 +451,19 @@ export default function Home() {
         </section>
 
         {/* ───────────────────────── FAQ ───────────────────────── */}
-        <section className="mx-auto max-w-4xl px-5 py-24 sm:px-8">
-          <SectionHeading eyebrow="FAQ" title="Questions," accent="answered" />
+        <section className="bg-[#F6F6F2]">
+          <div className="mx-auto max-w-4xl px-5 py-24 sm:px-8">
+          <SectionHeading eyebrow="FAQ" eyebrowClassName="text-slate-600" accentClassName="text-slate-700" title="Questions," accent="answered" />
           <div className="mt-12 space-y-3">
             {faqs.map((faq) => (
               <details
                 key={faq.q}
                 data-reveal
-                className="group rounded-2xl border border-ink/10 bg-white px-6 py-5 open:border-accent/40 open:shadow-[0_16px_40px_-18px_rgba(37,69,255,0.35)]"
+                className="group rounded-2xl border border-slate-900/10 bg-white px-6 py-5 open:border-slate-500/40 open:shadow-[0_16px_40px_-18px_rgba(51,65,85,0.4)]"
               >
                 <summary className="flex cursor-pointer list-none items-center justify-between gap-4 text-base font-bold sm:text-lg [&::-webkit-details-marker]:hidden">
                   {faq.q}
-                  <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-accent/10 text-xl font-light text-accent transition group-open:rotate-45">
+                  <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-slate-600/10 text-xl font-light text-slate-700 transition group-open:rotate-45">
                     +
                   </span>
                 </summary>
@@ -444,13 +471,17 @@ export default function Home() {
               </details>
             ))}
           </div>
+          </div>
         </section>
 
         {/* ───────────────────────── Contact ───────────────────────── */}
-        <section id="contact" className="scroll-mt-24 border-t border-ink/10 bg-gradient-to-b from-white to-blue-50/60">
-          <div className="mx-auto grid max-w-7xl gap-14 px-5 py-24 sm:px-8 lg:grid-cols-[0.9fr_1.1fr]">
+        <section id="contact" className="relative scroll-mt-24 overflow-hidden bg-[linear-gradient(135deg,#0B1220_0%,#14245C_48%,#2545FF_135%)]">
+          <div className="absolute -top-32 right-[10%] h-[340px] w-[340px] rounded-full bg-sky-400/20 blur-3xl" aria-hidden="true" />
+          <div className="absolute bottom-0 left-[4%] h-[300px] w-[300px] rounded-full bg-violet-500/20 blur-3xl" aria-hidden="true" />
+          <div className="relative mx-auto grid max-w-7xl gap-14 px-5 py-24 sm:px-8 lg:grid-cols-[0.9fr_1.1fr]">
             <div>
               <SectionHeading
+                dark
                 eyebrow="Contact"
                 title="Let&apos;s build or update"
                 accent="your website"
@@ -458,24 +489,24 @@ export default function Home() {
               />
 
               <div data-reveal className="mt-10 space-y-4">
-                <a href={`mailto:${site.email}`} className="flex items-center gap-4 rounded-2xl border border-ink/10 bg-white px-5 py-4 transition hover:border-accent/50 hover:shadow-md">
-                  <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-accent/10 text-accent"><Mail className="h-5 w-5" /></span>
+                <a href={`mailto:${site.email}`} className="flex items-center gap-4 rounded-2xl border border-white/15 bg-white/10 px-5 py-4 text-white backdrop-blur transition hover:border-sky-300/60 hover:bg-white/[0.14]">
+                  <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-white/10 text-sky-300"><Mail className="h-5 w-5" /></span>
                   <span>
-                    <span className="block font-mono text-[10px] uppercase tracking-[0.16em] text-ink/45">Email me at</span>
-                    <span className="block font-semibold">{site.email}</span>
+                    <span className="block font-mono text-[10px] uppercase tracking-[0.16em] text-white/50">Email me at</span>
+                    <span className="block font-semibold text-white">{site.email}</span>
                   </span>
                 </a>
-                <p className="flex items-center gap-4 rounded-2xl border border-ink/10 bg-white px-5 py-4">
-                  <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-accent/10 text-accent"><MapPin className="h-5 w-5" /></span>
+                <p className="flex items-center gap-4 rounded-2xl border border-white/15 bg-white/10 px-5 py-4 backdrop-blur">
+                  <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-white/10 text-sky-300"><MapPin className="h-5 w-5" /></span>
                   <span>
-                    <span className="block font-mono text-[10px] uppercase tracking-[0.16em] text-ink/45">Based in</span>
-                    <span className="block font-semibold">{site.location}</span>
+                    <span className="block font-mono text-[10px] uppercase tracking-[0.16em] text-white/50">Based in</span>
+                    <span className="block font-semibold text-white">{site.location}</span>
                   </span>
                 </p>
               </div>
 
               <div data-reveal className="mt-8">
-                <p className="font-mono text-[11px] font-semibold uppercase tracking-[0.18em] text-ink/45">Find me online</p>
+                <p className="font-mono text-[11px] font-semibold uppercase tracking-[0.18em] text-white/50">Find me online</p>
                 <div className="mt-3 flex gap-3">
                   {socials.map((social) => (
                     <a
@@ -484,17 +515,17 @@ export default function Home() {
                       target="_blank"
                       rel="noreferrer"
                       aria-label={`${site.firstName} on ${social.label} (replace placeholder link)`}
-                      className="flex h-11 w-11 items-center justify-center rounded-full border border-ink/15 bg-white font-mono text-xs font-bold tracking-wide transition hover:-translate-y-0.5 hover:border-accent hover:text-accent"
+                      className="flex h-11 w-11 items-center justify-center rounded-full border border-white/20 bg-white/10 font-mono text-xs font-bold tracking-wide text-white transition hover:-translate-y-0.5 hover:bg-white hover:text-ink"
                     >
                       {socialGlyphs[social.icon] ?? social.label.slice(0, 2).toUpperCase()}
                     </a>
                   ))}
                 </div>
-                <p className="mt-2 text-xs text-ink/45">Social links open platform homepages for now — paste your real profile URLs in src/data/site.ts.</p>
+                <p className="mt-2 text-xs text-white/50">Social links open platform homepages for now — paste your real profile URLs in src/data/site.ts.</p>
               </div>
             </div>
 
-            <div data-reveal className="rounded-[1.75rem] border border-ink/10 bg-white p-6 shadow-[0_28px_70px_-28px_rgba(37,69,255,0.4)] sm:p-9">
+            <div data-reveal className="rounded-[1.75rem] border border-ink/10 bg-white p-6 text-ink shadow-[0_28px_70px_-24px_rgba(0,0,0,0.55)] sm:p-9">
               <h3 className="text-xl font-bold tracking-tight">Start a project</h3>
               <p className="mt-1.5 text-[15px] text-ink/60">Fill this in and it opens a ready-to-send email to me.</p>
               <div className="mt-6">
@@ -506,7 +537,7 @@ export default function Home() {
       </main>
 
       {/* ───────────────────────── Footer ───────────────────────── */}
-      <footer className="border-t border-ink/10 bg-ink text-white">
+      <footer className="border-t border-white/10 bg-[#070B14] text-white">
         <div className="mx-auto flex max-w-7xl flex-col items-start justify-between gap-6 px-5 py-10 sm:px-8 md:flex-row md:items-center">
           <div className="flex items-center gap-3">
             <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-white font-serif-display text-lg text-ink">{site.initials}</span>
