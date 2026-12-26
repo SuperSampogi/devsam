@@ -744,15 +744,18 @@ export default function Home() {
       <footer className="border-t border-white/10 bg-[#070B14] text-white">
         <div className="mx-auto flex max-w-7xl flex-col items-start justify-between gap-6 px-5 py-10 sm:px-8 md:flex-row md:items-center">
           <div className="flex items-center gap-3">
-            <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-white font-serif-display text-lg text-ink">{site.initials}</span>
+            <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-white font-mono text-[15px] font-bold shadow-sm" aria-hidden="true">
+              <span className="text-[#21759b]">{"</>"}</span>
+            </span>
             <div className="leading-tight">
-              <p className="font-bold">{site.fullName}</p>
-              <p className="text-sm text-white/60">{site.role} · {site.degree} ’26</p>
+              <p className="text-[19px] font-extrabold tracking-tight text-white">
+                Dev<span className="font-mono font-bold text-sky-400">{"</>"}</span>Sam<span className="text-sky-400">.</span>
+              </p>
+              <p className="font-mono text-[9px] uppercase tracking-[0.18em] text-white/55">
+                Samuel Demetrio · WordPress Developer
+              </p>
             </div>
           </div>
-          <p className="font-mono text-xs text-white/50">
-            Built with Next.js · Tailwind CSS · GSAP — deployed on Vercel
-          </p>
           <p className="text-sm text-white/50">© 2026 {site.fullName}. All rights reserved.</p>
         </div>
       </footer>
