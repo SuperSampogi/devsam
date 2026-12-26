@@ -10,6 +10,7 @@ import {
   Globe,
   GraduationCap,
   Hammer,
+  Landmark,
   LayoutTemplate,
   Mail,
   MapPin,
@@ -18,6 +19,7 @@ import {
   PhoneCall,
   RefreshCw,
   ShieldCheck,
+  Target,
   Wrench,
 } from "lucide-react";
 import MotionEffects from "@/components/motion-effects";
@@ -25,6 +27,7 @@ import Navbar from "@/components/navbar";
 import ThreeHero from "@/components/three-hero";
 import Avatar from "@/components/avatar";
 import ContactForm from "@/components/contact-form";
+import TiltCard from "@/components/tilt-card";
 import {
   faqs,
   processSteps,
@@ -470,22 +473,39 @@ export default function Home() {
         </section>
 
         {/* ───────────────────────── About ───────────────────────── */}
-        <section id="about" className="scroll-mt-24 bg-[#F4F1FB]">
-          <div className="mx-auto grid max-w-7xl items-center gap-14 px-5 py-24 sm:px-8 lg:grid-cols-[0.85fr_1.15fr]">
-            <div data-reveal className="relative mx-auto w-full max-w-[420px]">
-              <div className="absolute -inset-4 rounded-[2.5rem] bg-gradient-to-br from-accent/20 via-violet-400/15 to-teal-300/20 blur-xl" aria-hidden="true" />
-              <div className="relative overflow-hidden rounded-[2rem] border border-ink/10 bg-white p-4 shadow-xl">
-                <Avatar className="aspect-square w-full !rounded-[1.5rem]" />
-                <div className="flex items-center justify-between px-2 pb-2 pt-4">
-                  <div>
-                    <p className="font-bold">{site.firstName} {site.lastName}</p>
-                    <p className="text-sm text-ink/55">{site.role}</p>
-                  </div>
-                  <span className="rounded-full bg-violet-600/10 px-3 py-1 font-mono text-[10px] font-semibold uppercase tracking-wider text-violet-700">
-                    Class of 2026
-                  </span>
-                </div>
+        <section id="about" className="relative scroll-mt-24 overflow-hidden bg-[#F4F1FB]">
+          <div className="absolute -top-24 right-[10%] h-80 w-80 rounded-full bg-violet-400/20 blur-3xl" aria-hidden="true" />
+          <div className="absolute bottom-0 left-[-6%] h-80 w-80 rounded-full bg-blue-400/15 blur-3xl" aria-hidden="true" />
+          <div className="relative mx-auto grid max-w-7xl items-center gap-14 px-5 py-24 sm:px-8 lg:grid-cols-[0.85fr_1.15fr]">
+            <div data-reveal className="relative mx-auto w-full max-w-[420px] [perspective:1200px]">
+              <div className="absolute -right-9 -top-9 h-32 w-32 rounded-full border-2 border-dashed border-violet-400/40 motion-safe:animate-[spin_22s_linear_infinite]" aria-hidden="true">
+                <span className="absolute left-1/2 top-0 h-2.5 w-2.5 -translate-x-1/2 -translate-y-1/2 rounded-full bg-violet-500" />
               </div>
+              <TiltCard className="rounded-[2rem]">
+                <div className="absolute -inset-4 rounded-[2.5rem] bg-gradient-to-br from-accent/25 via-violet-400/20 to-teal-300/25 blur-xl" aria-hidden="true" />
+                <div className="relative overflow-hidden rounded-[2rem] border border-ink/10 bg-white p-4 shadow-[0_32px_70px_-24px_rgba(109,40,217,0.45)]">
+                  <Avatar className="aspect-square w-full !rounded-[1.5rem]" />
+                  <div className="flex items-center justify-between px-2 pb-2 pt-4">
+                    <div>
+                      <p className="font-bold">{site.firstName} {site.lastName}</p>
+                      <p className="text-sm text-ink/55">{site.role}</p>
+                    </div>
+                    <span className="rounded-full bg-violet-600/10 px-3 py-1 font-mono text-[10px] font-semibold uppercase tracking-wider text-violet-700">
+                      Class of 2026
+                    </span>
+                  </div>
+                </div>
+                <div className="absolute -right-3 top-10 hidden [transform:translateZ(48px)] sm:block" aria-hidden="true">
+                  <div className="animate-floaty-slow flex items-center gap-2 rounded-full border border-sky-900/10 bg-white px-4 py-2 text-xs font-bold shadow-lg">
+                    <Globe className="h-3.5 w-3.5 text-[#21759b]" /> WordPress Builds
+                  </div>
+                </div>
+                <div className="absolute -left-3 bottom-28 hidden [transform:translateZ(36px)] sm:block" aria-hidden="true">
+                  <div className="animate-floaty flex items-center gap-2 rounded-full border border-violet-900/10 bg-white px-4 py-2 text-xs font-bold shadow-lg" style={{ animationDelay: "1.1s" }}>
+                    <GraduationCap className="h-3.5 w-3.5 text-violet-600" /> BSIT · USTP
+                  </div>
+                </div>
+              </TiltCard>
             </div>
 
             <div>
@@ -508,14 +528,22 @@ export default function Home() {
               </div>
               <ul data-reveal className="mt-8 grid gap-3 text-[15px] sm:grid-cols-2">
                 {[
-                  ["Role", `${site.role} · Post-OJT → Present`],
-                  ["Degree", `${site.degree} · ${site.universityShort}`],
-                  ["University", site.university],
-                  ["Focus", "WordPress builds & updates"],
-                ].map(([label, value]) => (
-                  <li key={label} className="rounded-2xl border border-violet-900/10 bg-white px-5 py-4 shadow-sm">
-                    <span className="block font-mono text-[10px] uppercase tracking-[0.16em] text-violet-700/70">{label}</span>
-                    <span className="mt-1 block font-semibold">{value}</span>
+                  { label: "Role", value: `${site.role} · Post-OJT → Present`, Icon: Briefcase, tile: "bg-blue-600/10 text-blue-700" },
+                  { label: "Degree", value: `${site.degree} · ${site.universityShort}`, Icon: GraduationCap, tile: "bg-violet-600/10 text-violet-700" },
+                  { label: "University", value: site.university, Icon: Landmark, tile: "bg-teal-600/10 text-teal-700" },
+                  { label: "Focus", value: "WordPress builds & updates", Icon: Target, tile: "bg-amber-600/10 text-amber-700" },
+                ].map(({ label, value, Icon, tile }) => (
+                  <li
+                    key={label}
+                    className="group flex items-start gap-3.5 rounded-2xl border border-violet-900/10 bg-white px-5 py-4 shadow-sm transition duration-300 hover:border-violet-400/40 hover:shadow-[0_18px_40px_-18px_rgba(109,40,217,0.45)]"
+                  >
+                    <span className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-xl transition duration-300 group-hover:scale-110 ${tile}`}>
+                      <Icon className="h-5 w-5" />
+                    </span>
+                    <span className="min-w-0">
+                      <span className="block font-mono text-[10px] uppercase tracking-[0.16em] text-violet-700/70">{label}</span>
+                      <span className="mt-1 block font-semibold leading-snug">{value}</span>
+                    </span>
                   </li>
                 ))}
               </ul>
