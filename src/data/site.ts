@@ -41,22 +41,6 @@ export const socials = [
   { label: "Instagram", href: "https://www.instagram.com/", icon: "instagram" },
 ] as const;
 
-export const marqueeSkills = [
-  "WordPress",
-  "HTML5",
-  "CSS3",
-  "JavaScript",
-  "Next.js",
-  "React",
-  "TypeScript",
-  "Tailwind CSS",
-  "GSAP",
-  "Three.js",
-  "Lenis Smooth Scroll",
-  "Git & GitHub",
-  "Vercel",
-];
-
 export type Project = {
   title: string;
   category: string;
@@ -153,6 +137,8 @@ export const skillGroups = [
     badge: "OJT → Professional role after OJT → Present",
     skills: [
       "WordPress website builds",
+      "Elementor",
+      "Duplicator Pro — backup & migration",
       "Keeping business websites up to date",
       "Fresh, clear page content",
       "Building a complete website end-to-end",

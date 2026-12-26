@@ -1,11 +1,18 @@
 import {
   ArrowUpRight,
+  Braces,
   Briefcase,
   Code2,
+  Copy,
+  DatabaseBackup,
+  FileCode2,
   Globe,
   GraduationCap,
+  LayoutTemplate,
   Mail,
   MapPin,
+  Palette,
+  PenLine,
   PhoneCall,
   RefreshCw,
   ShieldCheck,
@@ -18,7 +25,6 @@ import Avatar from "@/components/avatar";
 import ContactForm from "@/components/contact-form";
 import {
   faqs,
-  marqueeSkills,
   processSteps,
   projects,
   services,
@@ -62,6 +68,20 @@ const whyCards = [
     title: "Stay current, without the stress",
     text: "New promotion, changed hours, a page that needs rewording? Send me a message and it's handled — you run your business, I keep your website current.",
   },
+];
+
+/* WordPress toolkit marquee — each tool gets a brand-colored icon chip.
+   Colors: WordPress #21759b · Elementor #d30c5c · HTML5 #e34f26 ·
+   CSS3 #1572b6 · JavaScript #f7df1e · Duplicator Pro violet. */
+const marqueeTools = [
+  { label: "WordPress", Icon: Globe, chip: "bg-[#21759b] text-white" },
+  { label: "Elementor", Icon: LayoutTemplate, chip: "bg-[#d30c5c] text-white" },
+  { label: "HTML5", Icon: FileCode2, chip: "bg-[#e34f26] text-white" },
+  { label: "CSS3", Icon: Palette, chip: "bg-[#1572b6] text-white" },
+  { label: "JavaScript", Icon: Braces, chip: "bg-[#f7df1e] text-[#111111]" },
+  { label: "Duplicator Pro", Icon: Copy, chip: "bg-violet-600 text-white" },
+  { label: "Backups & Migration", Icon: DatabaseBackup, chip: "bg-teal-600 text-white" },
+  { label: "Content Updates", Icon: PenLine, chip: "bg-emerald-600 text-white" },
 ];
 
 const serviceColors: Record<string, { tile: string; dot: string }> = {
@@ -209,13 +229,19 @@ export default function Home() {
         </section>
 
         {/* ───────────────────────── Marquee ───────────────────────── */}
-        <section className="overflow-hidden bg-ink py-4" aria-label="Skills ticker">
-          <div className="animate-marquee flex w-max items-center gap-8 whitespace-nowrap pr-8">
-            {[...marqueeSkills, ...marqueeSkills].map((skill, i) => (
-              <span key={`${skill}-${i}`} className="flex items-center gap-8 text-sm font-semibold text-white/75">
-                {skill}
-                <span className={`h-1.5 w-1.5 rounded-full ${["bg-sky-400", "bg-amber-400", "bg-emerald-400", "bg-violet-400"][i % 4]}`} aria-hidden="true" />
-              </span>
+        <section className="overflow-hidden bg-ink py-4" aria-label="WordPress tools ticker">
+          <div className="animate-marquee flex w-max items-center whitespace-nowrap">
+            {[0, 1, 2, 3].map((copy) => (
+              <div key={copy} aria-hidden={copy > 0} className="flex items-center">
+                {marqueeTools.map(({ label, Icon, chip }) => (
+                  <span key={label} className="mx-5 flex items-center gap-3 text-sm font-semibold text-white/85">
+                    <span className={`flex h-8 w-8 items-center justify-center rounded-lg shadow-sm ${chip}`}>
+                      <Icon className="h-4.5 w-4.5" />
+                    </span>
+                    {label}
+                  </span>
+                ))}
+              </div>
             ))}
           </div>
         </section>
