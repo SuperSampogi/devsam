@@ -23,10 +23,8 @@ export const site = {
     "I help businesses turn website visitors into real customers.",
   heroIntro:
     "I build WordPress websites from the ground up — then maintain and update them so your pages stay current, clear, and easy for customers to navigate. You run your business; I'll handle the website.",
-  // PLACEHOLDER — replace with your real email:
-  email: "hello@samueldemetrio.dev",
-  // PLACEHOLDER — replace with your city:
-  location: "Philippines (add your city)",
+  email: "demetrio.ruther@gmail.com",
+  location: "Cagayan de Oro City, Philippines",
   // Real graduation portrait (public/avatar.jpg). To change it later,
   // replace that file — the About section and hero avatar update automatically.
   avatarImage: "/avatar.jpg",
@@ -34,11 +32,8 @@ export const site = {
 };
 
 export const socials = [
-  // PLACEHOLDER links — paste your real profile URLs:
-  { label: "LinkedIn", href: "https://www.linkedin.com/", icon: "linkedin" },
-  { label: "GitHub", href: "https://github.com/", icon: "github" },
-  { label: "Facebook", href: "https://www.facebook.com/", icon: "facebook" },
-  { label: "Instagram", href: "https://www.instagram.com/", icon: "instagram" },
+  { label: "Facebook", href: "https://www.facebook.com/consigliere.srf/", icon: "facebook" },
+  { label: "Instagram", href: "https://www.instagram.com/smmzxc.exe/", icon: "instagram" },
 ] as const;
 
 export type Project = {

@@ -716,20 +716,20 @@ export default function Home() {
                       href={social.href}
                       target="_blank"
                       rel="noreferrer"
-                      aria-label={`${site.firstName} on ${social.label} (replace placeholder link)`}
+                      aria-label={`${site.firstName} on ${social.label}`}
                       className="flex h-11 w-11 items-center justify-center rounded-full border border-white/20 bg-white/10 font-mono text-xs font-bold tracking-wide text-white transition hover:-translate-y-0.5 hover:bg-white hover:text-ink"
                     >
                       {socialGlyphs[social.icon] ?? social.label.slice(0, 2).toUpperCase()}
                     </a>
                   ))}
                 </div>
-                <p className="mt-2 text-xs text-white/50">Social links open platform homepages for now — paste your real profile URLs in src/data/site.ts.</p>
+                <p className="mt-2 text-xs text-white/50">Follow my work and updates on Facebook and Instagram.</p>
               </div>
             </div>
 
             <div data-reveal className="rounded-[1.75rem] border border-ink/10 bg-white p-6 text-ink shadow-[0_28px_70px_-24px_rgba(0,0,0,0.55)] sm:p-9">
               <h3 className="text-xl font-bold tracking-tight">Start a project</h3>
-              <p className="mt-1.5 text-[15px] text-ink/60">Tell me a little about your business — this opens a ready-to-send email to me.</p>
+              <p className="mt-1.5 text-[15px] text-ink/60">Tell me a little about your business — your message lands straight in my Gmail inbox.</p>
               <div className="mt-6">
                 <ContactForm />
               </div>

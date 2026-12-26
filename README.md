@@ -28,15 +28,26 @@ Almost everything (email, socials, projects, skills, bio details) lives in:
 src/data/site.ts
 ```
 
-Replace these placeholders with your real details:
+Already set with real details: email `demetrio.ruther@gmail.com`, location
+*Cagayan de Oro City, Philippines*, Facebook/Instagram links, real projects
+with screenshots (`public/projects/`), and `public/avatar.jpg` (graduation
+portrait — replace that file to change your photo). Edit `src/data/site.ts`
+to update any of these later.
 
-| Placeholder | Where |
-|---|---|
-| `hello@samueldemetrio.dev` | Your real email |
-| `Philippines (add your city)` | Your city/location |
-| Social links (`linkedin.com/`, `github.com/`, …) | Your real profile URLs |
-| Sample projects in `projects` | Real project titles, live links, screenshots |
-| `public/avatar.jpg` | ✅ Real graduation portrait already set — replace this file to change your photo |
+## 📧 Contact form setup (one time, free — required for form → Gmail delivery)
+
+The form posts to `src/app/api/contact/route.ts`, which sends via the
+[Resend](https://resend.com) API to Samuel's Gmail. Until the key below is
+added, the form gracefully offers a direct-email button instead.
+
+1. Create a free Resend account **using demetrio.ruther@gmail.com**
+   (Resend's test sender can only deliver to the account owner's email).
+2. At [resend.com/api-keys](https://resend.com/api-keys), create an API key.
+3. In Vercel: Project → Settings → Environment Variables → add
+   `RESEND_API_KEY` = your key (Production + Preview), then redeploy.
+   Locally: copy `.env.example` to `.env.local` and fill in the key.
+4. Optional later: verify a custom domain in Resend and set
+   `RESEND_FROM="Samuel Demetrio <contact@yourdomain.com>"`.
 
 ## Deploy to Vercel (free)
 
@@ -56,8 +67,8 @@ vercel --prod # production deploy
 
 ## Tech notes
 
-- `src/components/three-hero.tsx` — Three.js crystal/particles hero. Pauses off-screen, respects `prefers-reduced-motion`, capped pixel ratio for mobile.
+- `src/components/three-hero.tsx` — Three.js WordPress globe hero (W emblem + orbiting browser panels). Pauses off-screen, respects `prefers-reduced-motion`, capped pixel ratio for mobile.
 - `src/components/motion-effects.tsx` — Lenis smooth scroll synced with GSAP ScrollTrigger, section reveals, scroll progress bar, smooth anchors.
 - GSAP and Lenis are disabled entirely for reduced-motion users; content stays visible.
-- Contact form composes a `mailto:` email (zero backend needed). To send from the page itself later, swap in Resend or Formspree.
-- Project cards currently use styled CSS mockups — drop real screenshots into `public/` and swap them into `BrowserMockup` when ready.
+- Contact form posts to `/api/contact` (Next.js Route Handler) which emails Samuel's Gmail via Resend — see "Contact form setup" above. Includes server-side validation and a honeypot anti-spam field.
+- Project cards use actual homepage screenshots in `public/projects/`.
