@@ -470,22 +470,15 @@ export default function Home() {
                   I&apos;m <strong className="font-semibold text-ink">Samuel Ruther Ford T. Demetrio</strong>, a{" "}
                   <strong className="font-semibold text-ink">BS Information Technology</strong> graduate of the{" "}
                   <strong className="font-semibold text-ink">University of Science and Technology of Southern Philippines (USTP)</strong>.
-                  I completed the 4-year course and graduated on{" "}
-                  <strong className="font-semibold text-ink">July 15, 2026</strong>. After my OJT, I stepped into my
-                  professional role as an <strong className="font-semibold text-ink">Associate Web WordPress Developer</strong> —
-                  the work I still do today.
+                  After my OJT, I stepped into a professional role as an{" "}
+                  <strong className="font-semibold text-ink">Associate Web WordPress Developer</strong> — the work I still
+                  do today.
                 </p>
                 <p>
-                  Most business owners know their website needs attention — but they don&apos;t have time to learn
-                  WordPress, and they shouldn&apos;t have to. My path was hands-on from the start: during my OJT I handled
-                  real business websites, and after my OJT I continued the same work professionally — building complete
-                  sites, refreshing pages, and making the changes owners request. It taught me what clients actually
-                  value: <em className="font-serif-display text-xl text-ink">a website they can trust — and never have to worry about.</em>
-                </p>
-                <p>
-                  Alongside WordPress, I&apos;m building with modern frameworks — Next.js, React, TypeScript, Tailwind CSS,
-                  GSAP and Three.js — so businesses get a website that not only stays current, but loads fast and feels
-                  premium to use. This portfolio is built with exactly that stack.
+                  Business owners shouldn&apos;t have to wrestle with WordPress. That&apos;s my job: building complete
+                  websites, refreshing pages, and handling updates carefully — so your site stays current and{" "}
+                  <em className="font-serif-display text-xl text-ink">trustworthy</em>. You run your business; I&apos;ll
+                  handle the website.
                 </p>
               </div>
               <ul data-reveal className="mt-8 grid gap-3 text-[15px] sm:grid-cols-2">
@@ -493,7 +486,7 @@ export default function Home() {
                   ["Role", `${site.role} · Post-OJT → Present`],
                   ["Degree", `${site.degree} · ${site.universityShort}`],
                   ["University", site.university],
-                  ["Also builds", "Next.js front-end pages"],
+                  ["Focus", "WordPress builds & updates"],
                 ].map(([label, value]) => (
                   <li key={label} className="rounded-2xl border border-violet-900/10 bg-white px-5 py-4 shadow-sm">
                     <span className="block font-mono text-[10px] uppercase tracking-[0.16em] text-violet-700/70">{label}</span>
