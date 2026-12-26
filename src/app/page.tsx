@@ -419,7 +419,7 @@ export default function Home() {
                 accentClassName="text-emerald-700"
                 title="Fresh graduate,"
                 accent="real site experience"
-                description="I completed the 4-year BS Information Technology course at the University of Science and Technology of Southern Philippines (USTP), graduating on July 15, 2026. During my OJT I handled real WordPress work — and after my OJT, I stepped into the professional Associate WordPress Developer role, which I still do today."
+                description="I completed the 4-year BS Information Technology course at the University of Science and Technology of Southern Philippines (USTP) and graduated on July 15, 2026. During my OJT I handled real WordPress work — and after my OJT, I stepped into the professional Associate WordPress Developer role, which I still do today."
               />
               <div data-reveal className="mt-9 flex flex-wrap gap-3">
                 <span className="inline-flex items-center gap-2 rounded-full bg-emerald-800 px-4 py-2 text-sm font-semibold text-white shadow-sm">
@@ -470,11 +470,12 @@ export default function Home() {
               <SectionHeading eyebrow="About Me" eyebrowClassName="text-violet-700" accentClassName="text-violet-700" title="Hi, I&apos;m" accent="Samuel" />
               <div data-reveal className="mt-5 space-y-4 text-lg leading-relaxed text-ink/70">
                 <p>
-                  I&apos;m <strong className="font-semibold text-ink">Samuel Ruther Ford T. Demetrio</strong>, a graduate
-                  of the 4-year <strong className="font-semibold text-ink">BS Information Technology</strong> course at
-                  the <strong className="font-semibold text-ink">University of Science and Technology of Southern Philippines (USTP)</strong>,
-                  graduating on <strong className="font-semibold text-ink">July 15, 2026</strong>. After my OJT, I stepped
-                  into my professional role as an <strong className="font-semibold text-ink">Associate Web WordPress Developer</strong> —
+                  I&apos;m <strong className="font-semibold text-ink">Samuel Ruther Ford T. Demetrio</strong>, a{" "}
+                  <strong className="font-semibold text-ink">BS Information Technology</strong> graduate of the{" "}
+                  <strong className="font-semibold text-ink">University of Science and Technology of Southern Philippines (USTP)</strong>.
+                  I completed the 4-year course and graduated on{" "}
+                  <strong className="font-semibold text-ink">July 15, 2026</strong>. After my OJT, I stepped into my
+                  professional role as an <strong className="font-semibold text-ink">Associate Web WordPress Developer</strong> —
                   the work I still do today.
                 </p>
                 <p>
