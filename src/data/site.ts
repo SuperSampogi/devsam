@@ -14,13 +14,16 @@ export const site = {
   role: "Associate WordPress Developer",
   secondaryRole: "Front-End Developer",
   degree: "BS Information Technology",
+  degreeShort: "BSIT",
+  university: "University of Science and Technology of Southern Philippines",
+  universityShort: "USTP",
   graduationDate: "July 15, 2026",
   availability: "Available for WordPress projects",
   tagline: "A website that helps your business get found, look credible, and turn visits into inquiries.",
   heroLead:
     "I help businesses turn website visitors into real customers.",
   heroIntro:
-    "I'm Samuel, an Associate WordPress Developer who builds complete websites and keeps business pages fresh, clear, and easy to navigate. You focus on running your business — I handle the website, carefully and without the tech jargon.",
+    "I'm Samuel, an Associate WordPress Developer. I trained through my OJT, then stepped into the professional role after it — and I'm still doing the work today: building complete websites and keeping business pages fresh, clear, and easy to navigate. You focus on running your business — I handle the website, carefully and without the tech jargon.",
   heroHighlights: [
     "Clear communication — no confusing tech talk",
     "Careful updates on live sites, nothing broken",
@@ -153,7 +156,7 @@ export const services = [
 export const skillGroups = [
   {
     title: "Core — WordPress & Web Development",
-    badge: "Experience from OJT & current work",
+    badge: "OJT → Professional role after OJT → Present",
     skills: [
       "WordPress website builds",
       "Keeping business websites up to date",
@@ -179,8 +182,8 @@ export const skillGroups = [
     ],
   },
   {
-    title: "Foundations — BS Information Technology",
-    badge: "4-year degree · Graduated July 15, 2026",
+    title: "Foundations — BS Information Technology, USTP",
+    badge: "4-year degree · USTP · Graduated July 15, 2026",
     skills: [
       "Web fundamentals",
       "Responsive design",
@@ -193,19 +196,24 @@ export const skillGroups = [
 
 export const timeline = [
   {
-    period: "2022 – 2026",
-    title: "BS Information Technology",
-    text: "Completed a 4-year Information Technology degree. Graduated on July 15, 2026.",
+    period: "Class of 2026",
+    title: "BS Information Technology — USTP",
+    text: "Completed the 4-year Information Technology course at the University of Science and Technology of Southern Philippines (USTP). Graduated on July 15, 2026.",
   },
   {
-    period: "OJT → Present",
-    title: "Associate Web WordPress Developer",
-    text: "Real-world WordPress work during my OJT and continuing today: building complete websites and keeping business pages current — the day-to-day updates businesses actually need to stay credible online.",
+    period: "OJT",
+    title: "On-the-Job Training — WordPress Development",
+    text: "Handled real WordPress websites during my OJT: building complete websites, updating business information and page content, and making the changes businesses requested.",
+  },
+  {
+    period: "After OJT → Present",
+    title: "Associate Web WordPress Developer — Professional Role",
+    text: "After my OJT, I stepped into the professional Associate WordPress Developer role — and I still do this work today: building whole websites and keeping business pages current, the day-to-day updates businesses rely on to stay credible online.",
   },
   {
     period: "Today",
-    title: "Modern Front-End Upgrade",
-    text: "Now expanding into Next.js, React, Tailwind CSS, GSAP and Three.js — the stack behind this portfolio — so my clients get WordPress reliability plus a faster, more polished web experience.",
+    title: "Modern Front-End, Alongside WordPress",
+    text: "While working professionally in WordPress, I'm expanding into Next.js, React, Tailwind CSS, GSAP and Three.js — the stack behind this portfolio — so clients get WordPress reliability plus a faster, more polished web experience.",
   },
 ] as const;
 
@@ -235,11 +243,11 @@ export const processSteps = [
 export const faqs = [
   {
     q: "Can you update my existing WordPress website?",
-    a: "Absolutely — that's the work I do most. Send me what needs to change (new content, updated business information, a page that needs fixing) and I'll handle it carefully inside your live site, without breaking anything.",
+    a: "Absolutely — that's the work I do most, from my OJT and in my professional role since then. Send me what needs to change (new content, updated business information, a page that needs fixing) and I'll handle it carefully inside your live site, without breaking anything.",
   },
   {
     q: "Can you build a brand-new website for my business?",
-    a: "Yes. I've built complete websites end-to-end during my training and work so far — a clean starting point that presents your business professionally and makes it easy for customers to reach you.",
+    a: "Yes. I've built complete websites end-to-end during my OJT and continue to do so in my professional role today — a clean starting point that presents your business professionally and makes it easy for customers to reach you.",
   },
   {
     q: "Which technologies do you work with?",

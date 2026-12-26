@@ -160,7 +160,7 @@ export default function Home() {
               </h1>
 
               <p data-hero className="mt-5 font-mono text-xs uppercase tracking-[0.2em] text-ink/55 sm:text-sm">
-                {site.fullName} · {site.degree}
+                {site.fullName} · {site.degree} · {site.universityShort}
               </p>
 
               <p data-hero className="mt-7 max-w-xl text-2xl font-bold leading-snug tracking-tight sm:text-[1.75rem]">
@@ -200,11 +200,11 @@ export default function Home() {
               <dl data-hero className="mt-12 grid max-w-xl grid-cols-1 gap-4 border-t border-ink/10 pt-7 sm:grid-cols-3">
                 <div>
                   <dt className="font-mono text-[10px] uppercase tracking-[0.16em] text-ink/50">Education</dt>
-                  <dd className="mt-1 text-sm font-semibold leading-snug">BS Information Technology · 2026</dd>
+                  <dd className="mt-1 text-sm font-semibold leading-snug">BS Information Technology · {site.universityShort} · 2026</dd>
                 </div>
                 <div>
-                  <dt className="font-mono text-[10px] uppercase tracking-[0.16em] text-ink/50">What I Do</dt>
-                  <dd className="mt-1 text-sm font-semibold leading-snug">WordPress builds &amp; ongoing updates</dd>
+                  <dt className="font-mono text-[10px] uppercase tracking-[0.16em] text-ink/50">Career Path</dt>
+                  <dd className="mt-1 text-sm font-semibold leading-snug">OJT → Associate WordPress Developer (present)</dd>
                 </div>
                 <div>
                   <dt className="font-mono text-[10px] uppercase tracking-[0.16em] text-ink/50">This site is built with</dt>
@@ -419,14 +419,14 @@ export default function Home() {
                 accentClassName="text-emerald-700"
                 title="Fresh graduate,"
                 accent="real site experience"
-                description="Business owners don't need more tech complexity — they need a website that stays current and trustworthy, handled by someone careful, current, and easy to communicate with. That's exactly the role I take on."
+                description="I completed the 4-year BS Information Technology course at the University of Science and Technology of Southern Philippines (USTP), graduating on July 15, 2026. During my OJT I handled real WordPress work — and after my OJT, I stepped into the professional Associate WordPress Developer role, which I still do today."
               />
               <div data-reveal className="mt-9 flex flex-wrap gap-3">
                 <span className="inline-flex items-center gap-2 rounded-full bg-emerald-800 px-4 py-2 text-sm font-semibold text-white shadow-sm">
-                  <GraduationCap className="h-4 w-4" /> {site.degree} · {site.graduationDate}
+                  <GraduationCap className="h-4 w-4 shrink-0" /> {site.degreeShort} · {site.universityShort} · Class of 2026
                 </span>
                 <span className="inline-flex items-center gap-2 rounded-full border border-emerald-900/20 bg-white/70 px-4 py-2 text-sm font-semibold">
-                  <Briefcase className="h-4 w-4 text-emerald-700" /> {site.role}
+                  <Briefcase className="h-4 w-4 shrink-0 text-emerald-700" /> {site.role} · Post-OJT → Present
                 </span>
               </div>
             </div>
@@ -470,16 +470,19 @@ export default function Home() {
               <SectionHeading eyebrow="About Me" eyebrowClassName="text-violet-700" accentClassName="text-violet-700" title="Hi, I&apos;m" accent="Samuel" />
               <div data-reveal className="mt-5 space-y-4 text-lg leading-relaxed text-ink/70">
                 <p>
-                  I&apos;m <strong className="font-semibold text-ink">Samuel Ruther Ford T. Demetrio</strong>, a recent
-                  graduate of <strong className="font-semibold text-ink">BS Information Technology</strong> (July 15, 2026)
-                  working as an <strong className="font-semibold text-ink">Associate Web WordPress Developer</strong>.
+                  I&apos;m <strong className="font-semibold text-ink">Samuel Ruther Ford T. Demetrio</strong>, a graduate
+                  of the 4-year <strong className="font-semibold text-ink">BS Information Technology</strong> course at
+                  the <strong className="font-semibold text-ink">University of Science and Technology of Southern Philippines (USTP)</strong>,
+                  graduating on <strong className="font-semibold text-ink">July 15, 2026</strong>. After my OJT, I stepped
+                  into my professional role as an <strong className="font-semibold text-ink">Associate Web WordPress Developer</strong> —
+                  the work I still do today.
                 </p>
                 <p>
                   Most business owners know their website needs attention — but they don&apos;t have time to learn
-                  WordPress, and they shouldn&apos;t have to. During my on-the-job training, and continuing to this day,
-                  I&apos;ve handled real business websites: building complete sites, refreshing pages, and making the
-                  changes owners request. It taught me what clients actually value:{" "}
-                  <em className="font-serif-display text-xl text-ink">a website they can trust — and never have to worry about.</em>
+                  WordPress, and they shouldn&apos;t have to. My path was hands-on from the start: during my OJT I handled
+                  real business websites, and after my OJT I continued the same work professionally — building complete
+                  sites, refreshing pages, and making the changes owners request. It taught me what clients actually
+                  value: <em className="font-serif-display text-xl text-ink">a website they can trust — and never have to worry about.</em>
                 </p>
                 <p>
                   Alongside WordPress, I&apos;m building with modern frameworks — Next.js, React, TypeScript, Tailwind CSS,
@@ -489,9 +492,9 @@ export default function Home() {
               </div>
               <ul data-reveal className="mt-8 grid gap-3 text-[15px] sm:grid-cols-2">
                 {[
-                  ["Role", site.role],
-                  ["Degree", `${site.degree} · 2026`],
-                  ["Focus", "WordPress builds & updates"],
+                  ["Role", `${site.role} · Post-OJT → Present`],
+                  ["Degree", `${site.degree} · ${site.universityShort}`],
+                  ["University", site.university],
                   ["Also builds", "Next.js front-end pages"],
                 ].map(([label, value]) => (
                   <li key={label} className="rounded-2xl border border-violet-900/10 bg-white px-5 py-4 shadow-sm">

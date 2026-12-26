@@ -1,7 +1,10 @@
 # Samuel Demetrio — Portfolio
 
-Premium light-themed portfolio for **Samuel Ruther Ford T. Demetrio**,
-BS Information Technology (Class of 2026) and Associate WordPress Developer.
+Premium light-themed portfolio for **Samuel Ruther Ford T. Demetrio** —
+BS Information Technology (4-year course), University of Science and
+Technology of Southern Philippines (USTP), Class of 2026 (graduated
+July 15, 2026). Career path: OJT in WordPress development → professional
+Associate WordPress Developer after OJT, up to present.
 
 Built with **Next.js 16 · React 19 · TypeScript · Tailwind CSS v4 · GSAP +
 ScrollTrigger · Lenis smooth scroll · Three.js (interactive 3D hero) · Lucide icons**,
