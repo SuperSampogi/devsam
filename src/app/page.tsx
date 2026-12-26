@@ -1,7 +1,6 @@
 import {
   ArrowUpRight,
   Briefcase,
-  Check,
   Code2,
   Globe,
   GraduationCap,
@@ -186,31 +185,6 @@ export default function Home() {
                 </a>
               </div>
 
-              <ul data-hero className="mt-7 space-y-2.5" aria-label="What working with me is like">
-                {site.heroHighlights.map((highlight) => (
-                  <li key={highlight} className="flex items-center gap-2.5 text-sm font-medium text-ink/75">
-                    <span className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-emerald-600/10 text-emerald-700">
-                      <Check className="h-3.5 w-3.5" />
-                    </span>
-                    {highlight}
-                  </li>
-                ))}
-              </ul>
-
-              <dl data-hero className="mt-12 grid max-w-xl grid-cols-1 gap-4 border-t border-ink/10 pt-7 sm:grid-cols-3">
-                <div>
-                  <dt className="font-mono text-[10px] uppercase tracking-[0.16em] text-ink/50">Education</dt>
-                  <dd className="mt-1 text-sm font-semibold leading-snug">BS Information Technology · {site.universityShort} · 2026</dd>
-                </div>
-                <div>
-                  <dt className="font-mono text-[10px] uppercase tracking-[0.16em] text-ink/50">Career Path</dt>
-                  <dd className="mt-1 text-sm font-semibold leading-snug">OJT → Associate WordPress Developer (present)</dd>
-                </div>
-                <div>
-                  <dt className="font-mono text-[10px] uppercase tracking-[0.16em] text-ink/50">This site is built with</dt>
-                  <dd className="mt-1 text-sm font-semibold leading-snug">Next.js · GSAP · Three.js</dd>
-                </div>
-              </dl>
             </div>
 
             {/* 3D hero card */}
