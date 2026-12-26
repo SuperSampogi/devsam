@@ -1,11 +1,14 @@
 import Image from "next/image";
 import {
+  ArrowRight,
   ArrowUpRight,
   Braces,
   Briefcase,
+  ClipboardList,
   Code2,
   Copy,
   DatabaseBackup,
+  Eye,
   FileCode2,
   Globe,
   GraduationCap,
@@ -14,11 +17,14 @@ import {
   LayoutTemplate,
   Mail,
   MapPin,
+  MessageCircle,
   Palette,
   PenLine,
   PhoneCall,
   RefreshCw,
+  Rocket,
   ShieldCheck,
+  Sparkles,
   Target,
   Wrench,
 } from "lucide-react";
@@ -58,18 +64,24 @@ const whyCards = [
   {
     Icon: ShieldCheck,
     tile: "bg-emerald-600/10 text-emerald-700",
+    bar: "from-emerald-400 to-teal-500",
+    shadow: "hover:shadow-[0_28px_55px_-22px_rgba(5,150,105,0.5)]",
     title: "Look credible at first glance",
     text: "Customers judge a business in seconds. A clean, professional website makes them confident they're in the right place — before they ever pick up the phone.",
   },
   {
     Icon: PhoneCall,
     tile: "bg-blue-600/10 text-blue-700",
+    bar: "from-blue-400 to-indigo-500",
+    shadow: "hover:shadow-[0_28px_55px_-22px_rgba(37,99,235,0.5)]",
     title: "Turn visits into inquiries",
     text: "Clear services and obvious ways to get in touch mean interested visitors actually become calls, messages, and customers — not just another closed tab.",
   },
   {
     Icon: RefreshCw,
     tile: "bg-amber-600/10 text-amber-700",
+    bar: "from-amber-400 to-orange-500",
+    shadow: "hover:shadow-[0_28px_55px_-22px_rgba(217,119,6,0.5)]",
     title: "Stay current, without the stress",
     text: "New promotion, changed hours, a page that needs rewording? Send me a message and it's handled — you run your business, I keep your website current.",
   },
@@ -89,11 +101,11 @@ const marqueeTools = [
   { label: "Content Updates", Icon: PenLine, chip: "bg-emerald-600 text-white" },
 ];
 
-const serviceColors: Record<string, { tile: string; dot: string }> = {
-  globe: { tile: "bg-blue-600/10 text-blue-700 group-hover:bg-blue-600", dot: "bg-blue-600" },
-  refresh: { tile: "bg-teal-600/10 text-teal-700 group-hover:bg-teal-600", dot: "bg-teal-600" },
-  wrench: { tile: "bg-violet-600/10 text-violet-700 group-hover:bg-violet-600", dot: "bg-violet-600" },
-  code: { tile: "bg-amber-600/10 text-amber-700 group-hover:bg-amber-600", dot: "bg-amber-600" },
+const serviceColors: Record<string, { tile: string; dot: string; bar: string }> = {
+  globe: { tile: "bg-blue-600/10 text-blue-700 group-hover:bg-blue-600", dot: "bg-blue-600", bar: "from-blue-400 to-indigo-500" },
+  refresh: { tile: "bg-teal-600/10 text-teal-700 group-hover:bg-teal-600", dot: "bg-teal-600", bar: "from-teal-400 to-emerald-500" },
+  wrench: { tile: "bg-violet-600/10 text-violet-700 group-hover:bg-violet-600", dot: "bg-violet-600", bar: "from-violet-400 to-purple-500" },
+  code: { tile: "bg-amber-600/10 text-amber-700 group-hover:bg-amber-600", dot: "bg-amber-600", bar: "from-amber-400 to-orange-500" },
 };
 
 function SectionHeading({
@@ -292,19 +304,25 @@ export default function Home() {
               accent="not extra work"
               description="Most business owners don't have time to wrestle with WordPress — and shouldn't have to. Here's what working with me actually gets you:"
             />
-            <div className="mt-12 grid gap-6 md:grid-cols-3">
-              {whyCards.map(({ Icon, tile, title, text }) => (
-                <article
-                  key={title}
-                  data-reveal
-                  className="rounded-[1.5rem] border border-ink/10 bg-paper p-7 transition duration-300 hover:-translate-y-1.5 hover:shadow-[0_24px_50px_-24px_rgba(16,19,24,0.35)]"
-                >
-                  <span className={`inline-flex h-12 w-12 items-center justify-center rounded-2xl ${tile}`}>
-                    <Icon className="h-6 w-6" />
-                  </span>
-                  <h3 className="mt-5 text-lg font-bold tracking-tight">{title}</h3>
-                  <p className="mt-2.5 text-[15px] leading-relaxed text-ink/65">{text}</p>
-                </article>
+            <div className="mt-12 grid gap-6 md:grid-cols-3 [perspective:1200px]">
+              {whyCards.map(({ Icon, tile, bar, shadow, title, text }) => (
+                <TiltCard key={title} maxTilt={5} className="h-full rounded-[1.5rem]">
+                  <article
+                    data-reveal
+                    className={`group relative h-full overflow-hidden rounded-[1.5rem] border border-ink/10 bg-paper p-7 pt-8 shadow-sm transition-shadow duration-300 ${shadow}`}
+                  >
+                    <span className={`absolute inset-x-0 top-0 h-1 bg-gradient-to-r ${bar}`} aria-hidden="true" />
+                    <Icon
+                      className="absolute -bottom-7 -right-7 h-32 w-32 rotate-12 opacity-[0.07] transition duration-500 group-hover:rotate-0 group-hover:opacity-[0.12]"
+                      aria-hidden="true"
+                    />
+                    <span className={`relative inline-flex h-12 w-12 items-center justify-center rounded-2xl transition duration-300 group-hover:-rotate-6 group-hover:scale-110 ${tile}`}>
+                      <Icon className="h-6 w-6" />
+                    </span>
+                    <h3 className="relative mt-5 text-lg font-bold tracking-tight">{title}</h3>
+                    <p className="relative mt-2.5 text-[15px] leading-relaxed text-ink/65">{text}</p>
+                  </article>
+                </TiltCard>
               ))}
             </div>
           </div>
@@ -374,30 +392,43 @@ export default function Home() {
               accent="for your website"
               description="New website or a quick update — straightforward WordPress help, handled carefully and explained clearly, with zero tech jargon."
             />
-            <div className="mt-14 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+            <div className="mt-14 grid gap-6 sm:grid-cols-2 lg:grid-cols-4 [perspective:1200px]">
               {services.map((service) => {
                 const Icon = serviceIcons[service.icon] ?? Globe;
                 const colors = serviceColors[service.icon] ?? serviceColors.globe;
                 return (
-                  <article
-                    key={service.title}
-                    data-reveal
-                    className="group rounded-[1.5rem] border border-amber-900/10 bg-white p-7 shadow-sm transition duration-300 hover:-translate-y-1.5 hover:shadow-[0_24px_50px_-20px_rgba(180,83,9,0.35)]"
-                  >
-                    <span className={`inline-flex h-12 w-12 items-center justify-center rounded-2xl transition group-hover:text-white ${colors.tile}`}>
-                      <Icon className="h-6 w-6" />
-                    </span>
-                    <h3 className="mt-5 text-lg font-bold tracking-tight">{service.title}</h3>
-                    <p className="mt-2.5 text-[15px] leading-relaxed text-ink/65">{service.description}</p>
-                    <ul className="mt-5 space-y-2">
-                      {service.points.map((point) => (
-                        <li key={point} className="flex items-start gap-2 text-sm text-ink/70">
-                          <span className={`mt-[7px] h-1.5 w-1.5 shrink-0 rounded-full ${colors.dot}`} aria-hidden="true" />
-                          {point}
-                        </li>
-                      ))}
-                    </ul>
-                  </article>
+                  <TiltCard key={service.title} maxTilt={6} className="h-full rounded-[1.5rem]">
+                    <article
+                      data-reveal
+                      className="group relative flex h-full flex-col overflow-hidden rounded-[1.5rem] border border-amber-900/10 bg-white p-7 pt-8 shadow-sm transition-shadow duration-300 hover:shadow-[0_28px_55px_-22px_rgba(180,83,9,0.45)]"
+                    >
+                      <span className={`absolute inset-x-0 top-0 h-1 bg-gradient-to-r ${colors.bar}`} aria-hidden="true" />
+                      <Icon
+                        className="absolute -bottom-7 -right-7 h-32 w-32 rotate-12 opacity-[0.06] transition duration-500 group-hover:rotate-0 group-hover:opacity-[0.11]"
+                        aria-hidden="true"
+                      />
+                      <span className={`relative inline-flex h-12 w-12 items-center justify-center rounded-2xl transition duration-300 group-hover:-rotate-6 group-hover:scale-110 group-hover:text-white ${colors.tile}`}>
+                        <Icon className="h-6 w-6" />
+                      </span>
+                      <h3 className="relative mt-5 text-lg font-bold tracking-tight">{service.title}</h3>
+                      <p className="relative mt-2.5 text-[15px] leading-relaxed text-ink/65">{service.description}</p>
+                      <ul className="relative mt-5 space-y-2">
+                        {service.points.map((point) => (
+                          <li key={point} className="flex items-start gap-2 text-sm text-ink/70 transition duration-300 group-hover:translate-x-1">
+                            <span className={`mt-[7px] h-1.5 w-1.5 shrink-0 rounded-full ${colors.dot}`} aria-hidden="true" />
+                            {point}
+                          </li>
+                        ))}
+                      </ul>
+                      <a
+                        href="#contact"
+                        className="relative mt-auto inline-flex items-center gap-1.5 pt-6 text-sm font-semibold text-amber-700 transition hover:gap-2.5"
+                        aria-label={`Request ${service.title} — go to contact form`}
+                      >
+                        Request this service <ArrowUpRight className="h-4 w-4" />
+                      </a>
+                    </article>
+                  </TiltCard>
                 );
               })}
             </div>
@@ -416,23 +447,40 @@ export default function Home() {
               accent="modern breadth"
               description="My hands-on experience is WordPress — builds, content and contact updates. This portfolio itself is proof of the modern frameworks I now work with."
             />
-            <div className="mt-14 grid gap-6 lg:grid-cols-3">
-              {skillGroups.map((group, i) => (
-                <article key={group.title} data-reveal className="rounded-[1.5rem] border border-white/10 bg-white/[0.06] p-7 shadow-lg backdrop-blur transition duration-300 hover:-translate-y-1 hover:bg-white/[0.09]">
-                  <h3 className="text-lg font-bold tracking-tight text-white">{group.title}</h3>
-                  <p className={`mt-1.5 font-mono text-[11px] uppercase tracking-wider ${["text-sky-300", "text-violet-300", "text-amber-300"][i % 3]}`}>{group.badge}</p>
-                  <ul className="mt-6 flex flex-wrap gap-2">
-                    {group.skills.map((skill) => (
-                      <li
-                        key={skill}
-                        className="rounded-full border border-white/15 bg-white/[0.07] px-3.5 py-1.5 text-sm font-medium text-white/80 transition hover:border-sky-300/60 hover:text-sky-200"
-                      >
-                        {skill}
-                      </li>
-                    ))}
-                  </ul>
-                </article>
-              ))}
+            <div className="mt-14 grid gap-6 lg:grid-cols-3 [perspective:1200px]">
+              {skillGroups.map((group, i) => {
+                const GroupIcon = [Hammer, Code2, GraduationCap][i % 3];
+                return (
+                  <TiltCard key={group.title} maxTilt={5} className="h-full rounded-[1.5rem]">
+                    <article
+                      data-reveal
+                      className={`group relative h-full overflow-hidden rounded-[1.5rem] border border-white/10 bg-white/[0.06] p-7 shadow-lg backdrop-blur transition duration-300 hover:bg-white/[0.09] ${["hover:border-sky-300/40 hover:shadow-[0_28px_55px_-22px_rgba(56,189,248,0.55)]", "hover:border-violet-300/40 hover:shadow-[0_28px_55px_-22px_rgba(167,139,250,0.55)]", "hover:border-amber-300/40 hover:shadow-[0_28px_55px_-22px_rgba(251,191,36,0.5)]"][i % 3]}`}
+                    >
+                      <span className={`absolute inset-x-0 top-0 h-1 bg-gradient-to-r ${["from-sky-400 to-blue-600", "from-violet-400 to-purple-600", "from-amber-300 to-orange-500"][i % 3]}`} aria-hidden="true" />
+                      <GroupIcon className="absolute -bottom-8 -right-8 h-36 w-36 rotate-12 opacity-[0.05] transition duration-500 group-hover:rotate-0 group-hover:opacity-[0.09]" aria-hidden="true" />
+                      <div className="relative flex items-start justify-between gap-4">
+                        <div>
+                          <h3 className="text-lg font-bold tracking-tight text-white">{group.title}</h3>
+                          <p className={`mt-1.5 font-mono text-[11px] uppercase tracking-wider ${["text-sky-300", "text-violet-300", "text-amber-300"][i % 3]}`}>{group.badge}</p>
+                        </div>
+                        <span className={`flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl transition duration-300 group-hover:-rotate-6 group-hover:scale-110 ${["bg-sky-400/15 text-sky-300", "bg-violet-400/15 text-violet-300", "bg-amber-400/15 text-amber-300"][i % 3]}`}>
+                          <GroupIcon className="h-5 w-5" />
+                        </span>
+                      </div>
+                      <ul className="relative mt-6 flex flex-wrap gap-2">
+                        {group.skills.map((skill) => (
+                          <li
+                            key={skill}
+                            className="rounded-full border border-white/15 bg-white/[0.07] px-3.5 py-1.5 text-sm font-medium text-white/80 transition duration-300 hover:-translate-y-0.5 hover:border-sky-300/60 hover:bg-white/15 hover:text-sky-200"
+                          >
+                            {skill}
+                          </li>
+                        ))}
+                      </ul>
+                    </article>
+                  </TiltCard>
+                );
+              })}
             </div>
           </div>
         </section>
@@ -459,15 +507,26 @@ export default function Home() {
               </div>
             </div>
 
-            <ol className="relative space-y-0 border-l-2 border-emerald-900/15 pl-8">
-              {timeline.map((item) => (
-                <li key={item.title} data-reveal className="relative pb-10 last:pb-0">
-                  <span className="absolute -left-[37px] top-1 h-4 w-4 rounded-full border-[3px] border-[#ECF6F0] bg-emerald-600 shadow" aria-hidden="true" />
-                  <p className="font-mono text-[11px] font-semibold uppercase tracking-[0.18em] text-emerald-700">{item.period}</p>
-                  <h3 className="mt-1.5 text-xl font-bold tracking-tight">{item.title}</h3>
-                  <p className="mt-2 max-w-xl leading-relaxed text-ink/65">{item.text}</p>
-                </li>
-              ))}
+            <ol className="relative space-y-5 pl-8">
+              <span className="absolute bottom-1 left-[-1px] top-1 w-[3px] rounded-full bg-gradient-to-b from-emerald-500 via-teal-500 to-violet-500" aria-hidden="true" />
+              {timeline.map((item, i) => {
+                const NodeIcon = [GraduationCap, ClipboardList, Briefcase, Sparkles][i % 4];
+                return (
+                  <li key={item.title} data-reveal className="group relative">
+                    <span
+                      className={`absolute -left-[50px] top-4 flex h-9 w-9 items-center justify-center rounded-full text-white shadow-md ring-4 ring-[#ECF6F0] transition duration-300 group-hover:scale-110 ${["bg-emerald-600", "bg-teal-600", "bg-blue-600", "bg-violet-600"][i % 4]}`}
+                      aria-hidden="true"
+                    >
+                      <NodeIcon className="h-4 w-4" />
+                    </span>
+                    <div className="rounded-2xl border border-emerald-900/10 bg-white/70 p-5 shadow-sm backdrop-blur transition duration-300 group-hover:border-emerald-500/30 group-hover:bg-white group-hover:shadow-[0_20px_45px_-20px_rgba(5,150,105,0.5)]">
+                      <p className={`font-mono text-[11px] font-semibold uppercase tracking-[0.18em] ${["text-emerald-700", "text-teal-700", "text-blue-700", "text-violet-700"][i % 4]}`}>{item.period}</p>
+                      <h3 className="mt-1.5 text-xl font-bold tracking-tight">{item.title}</h3>
+                      <p className="mt-2 max-w-xl leading-relaxed text-ink/65">{item.text}</p>
+                    </div>
+                  </li>
+                );
+              })}
             </ol>
           </div>
         </section>
@@ -555,14 +614,40 @@ export default function Home() {
         <section className="border-y border-orange-900/10 bg-[#FFF4EC]">
           <div className="mx-auto max-w-7xl px-5 py-24 sm:px-8">
             <SectionHeading eyebrow="Process" eyebrowClassName="text-orange-700" accentClassName="text-orange-600" title="Simple, clear," accent="no surprises" />
-            <div className="mt-14 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
-              {processSteps.map((step, i) => (
-                <article key={step.step} data-reveal className="rounded-[1.5rem] border border-orange-900/10 bg-white p-7 shadow-sm">
-                  <p className={`font-serif-display text-5xl italic ${["text-orange-600", "text-teal-600", "text-blue-600", "text-violet-600"][i % 4]}`}>{step.step}</p>
-                  <h3 className="mt-4 text-lg font-bold">{step.title}</h3>
-                  <p className="mt-2 text-[15px] leading-relaxed text-ink/65">{step.text}</p>
-                </article>
-              ))}
+            <div className="mt-14 grid gap-6 sm:grid-cols-2 lg:grid-cols-4 [perspective:1200px]">
+              {processSteps.map((step, i) => {
+                const StepIcon = [MessageCircle, Hammer, Eye, Rocket][i % 4];
+                const textColor = ["text-orange-600", "text-teal-600", "text-blue-600", "text-violet-600"][i % 4];
+                return (
+                  <TiltCard key={step.step} maxTilt={6} className="h-full rounded-[1.5rem]">
+                    <article
+                      data-reveal
+                      className={`group relative h-full overflow-hidden rounded-[1.5rem] border border-orange-900/10 bg-white p-7 pt-8 shadow-sm transition-shadow duration-300 ${["hover:shadow-[0_28px_55px_-22px_rgba(234,88,12,0.5)]", "hover:shadow-[0_28px_55px_-22px_rgba(13,148,136,0.5)]", "hover:shadow-[0_28px_55px_-22px_rgba(37,99,235,0.5)]", "hover:shadow-[0_28px_55px_-22px_rgba(124,58,237,0.5)]"][i % 4]}`}
+                    >
+                      <span className={`absolute inset-x-0 top-0 h-1 bg-gradient-to-r ${["from-orange-400 to-amber-500", "from-teal-400 to-emerald-500", "from-blue-400 to-indigo-500", "from-violet-400 to-purple-500"][i % 4]}`} aria-hidden="true" />
+                      <span className={`pointer-events-none absolute -bottom-9 -right-2 select-none font-serif-display text-[8rem] italic leading-none opacity-[0.07] transition duration-500 group-hover:opacity-[0.13] ${textColor}`} aria-hidden="true">
+                        {step.step}
+                      </span>
+                      <div className="relative flex items-start justify-between">
+                        <p className={`font-serif-display text-5xl italic ${textColor}`}>{step.step}</p>
+                        <span className={`flex h-11 w-11 items-center justify-center rounded-2xl transition duration-300 group-hover:-rotate-6 group-hover:scale-110 ${["bg-orange-600/10 text-orange-700", "bg-teal-600/10 text-teal-700", "bg-blue-600/10 text-blue-700", "bg-violet-600/10 text-violet-700"][i % 4]}`}>
+                          <StepIcon className="h-5 w-5" />
+                        </span>
+                      </div>
+                      <h3 className="relative mt-4 text-lg font-bold">{step.title}</h3>
+                      <p className="relative mt-2 text-[15px] leading-relaxed text-ink/65">{step.text}</p>
+                    </article>
+                    {i < processSteps.length - 1 && (
+                      <span
+                        className={`absolute -right-4 top-12 z-10 hidden h-8 w-8 items-center justify-center rounded-full border border-orange-900/10 bg-white shadow-md lg:flex ${textColor}`}
+                        aria-hidden="true"
+                      >
+                        <ArrowRight className="h-4 w-4" />
+                      </span>
+                    )}
+                  </TiltCard>
+                );
+              })}
             </div>
           </div>
         </section>
