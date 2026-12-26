@@ -30,7 +30,7 @@ import {
 } from "lucide-react";
 import MotionEffects from "@/components/motion-effects";
 import Navbar from "@/components/navbar";
-import ThreeHero from "@/components/three-hero";
+import DeveloperDesk from "@/components/developer-desk";
 import Avatar from "@/components/avatar";
 import ContactForm from "@/components/contact-form";
 import TiltCard from "@/components/tilt-card";
@@ -243,7 +243,7 @@ export default function Home() {
 
             </div>
 
-            {/* 3D hero card */}
+            {/* Animated developer-desk hero card */}
             <div data-hero className="relative mx-auto w-full max-w-[520px]">
               <div className="animate-floaty-slow absolute -left-4 top-10 z-20 hidden items-center gap-2 rounded-full border border-sky-900/10 bg-white px-4 py-2 text-xs font-bold shadow-lg sm:flex">
                 <Globe className="h-3.5 w-3.5 text-[#21759b]" /> WordPress Builds
@@ -255,10 +255,11 @@ export default function Home() {
                 <Wrench className="h-3.5 w-3.5 text-amber-600" /> Site Support &amp; Fixes
               </div>
 
-              <div className="relative h-[460px] overflow-hidden rounded-[2rem] border border-sky-900/10 bg-gradient-to-br from-white via-sky-50 to-blue-100/70 shadow-[0_32px_80px_-24px_rgba(33,117,155,0.45)] sm:h-[540px]">
-                <ThreeHero />
+              <TiltCard maxTilt={3} className="h-[460px] rounded-[2rem] shadow-[0_32px_80px_-24px_rgba(33,117,155,0.45)] sm:h-[540px]">
+                <div className="relative h-full overflow-hidden rounded-[2rem] border border-sky-900/10 bg-gradient-to-br from-white via-sky-50 to-blue-100/70">
+                <DeveloperDesk />
                 <p className="absolute left-5 top-5 z-10 font-mono text-[10px] font-semibold uppercase tracking-[0.2em] text-[#21759b]">
-                  WordPress · Websites That Work
+                  Live Workspace · WordPress Development
                 </p>
                 <div className="absolute inset-x-5 bottom-5 z-10 flex items-center gap-4 rounded-2xl border border-white/60 bg-white/75 p-4 shadow-lg backdrop-blur-xl">
                   <Avatar className="h-14 w-14 shrink-0 shadow-md" />
@@ -270,7 +271,8 @@ export default function Home() {
                     Available
                   </span>
                 </div>
-              </div>
+                </div>
+              </TiltCard>
             </div>
           </div>
         </section>
@@ -749,7 +751,7 @@ export default function Home() {
             </div>
           </div>
           <p className="font-mono text-xs text-white/50">
-            Built with Next.js · Tailwind CSS · GSAP · Three.js — deployed on Vercel
+            Built with Next.js · Tailwind CSS · GSAP — deployed on Vercel
           </p>
           <p className="text-sm text-white/50">© 2026 {site.fullName}. All rights reserved.</p>
         </div>

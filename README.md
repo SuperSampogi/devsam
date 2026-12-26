@@ -67,7 +67,7 @@ vercel --prod # production deploy
 
 ## Tech notes
 
-- `src/components/three-hero.tsx` — Three.js WordPress globe hero (W emblem + orbiting browser panels). Pauses off-screen, respects `prefers-reduced-motion`, capped pixel ratio for mobile.
+- `src/components/developer-desk.tsx` — animated SVG developer-at-desk hero (typing code reveal, parallax layers). Inert for `prefers-reduced-motion` users.
 - `src/components/motion-effects.tsx` — Lenis smooth scroll synced with GSAP ScrollTrigger, section reveals, scroll progress bar, smooth anchors.
 - GSAP and Lenis are disabled entirely for reduced-motion users; content stays visible.
 - Contact form posts to `/api/contact` (Next.js Route Handler) which emails Samuel's Gmail via Resend — see "Contact form setup" above. Includes server-side validation and a honeypot anti-spam field.

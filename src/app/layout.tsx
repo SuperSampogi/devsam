@@ -25,7 +25,7 @@ const jetbrainsMono = JetBrains_Mono({
 export const metadata: Metadata = {
   title: "Samuel Demetrio — WordPress Developer & Front-End Developer",
   description:
-    "Samuel Ruther Ford T. Demetrio — BS Information Technology graduate of the University of Science and Technology of Southern Philippines (USTP), and Associate WordPress Developer (professional role after OJT, up to present). I build and update WordPress websites, and modern front-end pages with Next.js, Tailwind CSS, GSAP and Three.js.",
+    "Samuel Ruther Ford T. Demetrio — BS Information Technology graduate of the University of Science and Technology of Southern Philippines (USTP), and Associate WordPress Developer (professional role after OJT, up to present). I build and update WordPress websites, and modern front-end pages with Next.js, Tailwind CSS and GSAP.",
   keywords: [
     "Samuel Demetrio",
     "WordPress Developer",

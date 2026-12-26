@@ -61,10 +61,144 @@ body {
 }
 ::-webkit-scrollbar-thumb:hover { background: #2545ff; }
 
+/* ── Developer-desk scene animations ── */
+@keyframes dev-bob {
+  0%, 100% { transform: translateY(0) rotate(-1deg); }
+  50% { transform: translateY(-4px) rotate(1deg); }
+}
+.developer-bob {
+  animation: dev-bob 3.2s ease-in-out infinite;
+  transform-box: fill-box;
+  transform-origin: center bottom;
+}
+
+@keyframes type-arm {
+  from { transform: rotate(2deg) translateY(0); }
+  to { transform: rotate(-4deg) translateY(2.5px); }
+}
+.type-arm {
+  animation: type-arm 0.55s ease-in-out infinite alternate;
+  transform-box: fill-box;
+  transform-origin: 92% 12%;
+}
+
+@keyframes steam-rise {
+  0% { opacity: 0; transform: translateY(4px); }
+  35% { opacity: 0.75; }
+  100% { opacity: 0; transform: translateY(-12px); }
+}
+.steam {
+  animation: steam-rise 2.4s ease-out infinite;
+  opacity: 0;
+  transform-box: fill-box;
+}
+
+@keyframes sway {
+  from { transform: rotate(-4deg); }
+  to { transform: rotate(5deg); }
+}
+.sway {
+  animation: sway 3.6s ease-in-out infinite alternate;
+  transform-box: fill-box;
+  transform-origin: 50% 100%;
+}
+
+@keyframes code-reveal {
+  0% { opacity: 0; }
+  8% { opacity: 1; }
+  86% { opacity: 1; }
+  96%, 100% { opacity: 0; }
+}
+.code-line {
+  animation: code-reveal 7s ease-in-out infinite;
+  opacity: 0;
+}
+
+@keyframes blink-hard {
+  0%, 49% { opacity: 1; }
+  50%, 100% { opacity: 0; }
+}
+.cursor-blink {
+  animation: blink-hard 1s steps(1) infinite;
+}
+
+@keyframes cloud-drift {
+  from { transform: translateX(-16px); }
+  to { transform: translateX(28px); }
+}
+.cloud-drift {
+  animation: cloud-drift 11s linear infinite alternate;
+}
+
+@keyframes lamp-pulse {
+  from { opacity: 0.3; }
+  to { opacity: 0.65; }
+}
+.lamp-glow {
+  animation: lamp-pulse 2.8s ease-in-out infinite alternate;
+}
+
+@keyframes clock-tick {
+  to { transform: rotate(360deg); }
+}
+.clock-hand {
+  animation: clock-tick 12s linear infinite;
+  transform-box: fill-box;
+  transform-origin: 50% 100%;
+}
+
+@keyframes monitor-progress {
+  0% { transform: scaleX(0.05); }
+  10% { transform: scaleX(0.12); }
+  45% { transform: scaleX(0.55); }
+  80% { transform: scaleX(0.92); }
+  92% { transform: scaleX(1); }
+  100% { transform: scaleX(0.05); }
+}
+.monitor-progress {
+  animation: monitor-progress 7s ease-in-out infinite;
+  transform-box: fill-box;
+  transform-origin: left center;
+}
+
+/* Mouse parallax layers for the desk scene (driven by --px / --py) */
+.parallax-deep,
+.parallax-mid,
+.parallax-front {
+  transition: transform 0.35s ease-out;
+}
+.parallax-deep {
+  transform: translate(calc(var(--px, 0) * 6px), calc(var(--py, 0) * 4px));
+}
+.parallax-mid {
+  transform: translate(calc(var(--px, 0) * 11px), calc(var(--py, 0) * 7px));
+}
+.parallax-front {
+  transform: translate(calc(var(--px, 0) * 16px), calc(var(--py, 0) * 10px));
+}
+
 @media (prefers-reduced-motion: reduce) {
   .animate-marquee,
   .animate-floaty,
-  .animate-floaty-slow {
+  .animate-floaty-slow,
+  .developer-bob,
+  .type-arm,
+  .steam,
+  .sway,
+  .code-line,
+  .cursor-blink,
+  .cloud-drift,
+  .lamp-glow,
+  .clock-hand,
+  .monitor-progress {
     animation: none;
+  }
+  .code-line {
+    opacity: 1;
+  }
+  .parallax-deep,
+  .parallax-mid,
+  .parallax-front {
+    transform: none;
   }
 }

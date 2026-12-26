@@ -194,7 +194,7 @@ export const skillGroups = [
   },
   {
     title: "Modern Stack — Used to Build This Site",
-    badge: "Next.js · React · TypeScript · Tailwind · GSAP · Three.js",
+    badge: "Next.js · React · TypeScript · Tailwind · GSAP",
     skills: [
       "Next.js (App Router)",
       "React",
@@ -202,7 +202,7 @@ export const skillGroups = [
       "Tailwind CSS",
       "GSAP + ScrollTrigger",
       "Lenis smooth scrolling",
-      "Three.js (3D hero)",
+      "SVG + CSS animated illustration",
       "Vercel deployment",
     ],
   },
@@ -238,7 +238,7 @@ export const timeline = [
   {
     period: "Today",
     title: "Modern Front-End, Alongside WordPress",
-    text: "While working professionally in WordPress, I'm expanding into Next.js, React, Tailwind CSS, GSAP and Three.js — the stack behind this portfolio — so clients get WordPress reliability plus a faster, more polished web experience.",
+    text: "While working professionally in WordPress, I'm expanding into Next.js, React, Tailwind CSS and GSAP — the stack behind this portfolio — so clients get WordPress reliability plus a faster, more polished web experience.",
   },
 ] as const;
 
@@ -276,7 +276,7 @@ export const faqs = [
   },
   {
     q: "Which technologies do you work with?",
-    a: "WordPress for client sites, plus HTML, CSS and JavaScript foundations. This portfolio is built with Next.js, React, TypeScript, Tailwind CSS, GSAP, Lenis and Three.js — so I can also build fast, modern front-end pages.",
+    a: "WordPress for client sites, plus HTML, CSS and JavaScript foundations. This portfolio is built with Next.js, React, TypeScript, Tailwind CSS, GSAP and Lenis — so I can also build fast, modern front-end pages.",
   },
   {
     q: "How do we start?",
