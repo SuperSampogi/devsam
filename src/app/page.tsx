@@ -8,6 +8,7 @@ import {
   FileCode2,
   Globe,
   GraduationCap,
+  Hammer,
   LayoutTemplate,
   Mail,
   MapPin,
@@ -122,9 +123,14 @@ function SectionHeading({
   );
 }
 
-function BrowserMockup({ gradient, accent, title }: { gradient: string; accent: string; title: string }) {
+function BrowserMockup({ gradient, accent, title, badge }: { gradient: string; accent: string; title: string; badge?: string }) {
   return (
     <div className="relative h-56 overflow-hidden sm:h-64" style={{ background: gradient }} aria-hidden="true">
+      {badge && (
+        <span className="absolute right-4 top-4 z-10 rounded-full bg-white/90 px-3 py-1 font-mono text-[10px] font-bold uppercase tracking-wider text-ink/70 shadow-sm backdrop-blur">
+          {badge}
+        </span>
+      )}
       <div className="absolute inset-x-6 top-8 rounded-2xl bg-white/90 p-4 shadow-xl backdrop-blur transition duration-500 group-hover:-translate-y-1.5">
         <div className="mb-3 flex items-center gap-1.5">
           <span className="h-2.5 w-2.5 rounded-full bg-red-400" />
@@ -142,6 +148,43 @@ function BrowserMockup({ gradient, accent, title }: { gradient: string; accent: 
       </div>
       <div className="absolute -bottom-10 -right-6 h-32 w-32 rounded-full bg-white/30 blur-2xl" />
     </div>
+  );
+}
+
+function ProjectCard({ project }: { project: (typeof projects)[number] }) {
+  return (
+    <article
+      data-reveal
+      className="group overflow-hidden rounded-[1.75rem] border border-blue-900/10 bg-white shadow-sm transition duration-300 hover:-translate-y-1.5 hover:shadow-[0_28px_60px_-20px_rgba(30,64,175,0.35)]"
+    >
+      <BrowserMockup
+        gradient={project.gradient}
+        accent={project.accent}
+        title={project.domain}
+        badge={project.group === "built" ? "Built by me" : "Updated by me"}
+      />
+      <div className="p-6 sm:p-7">
+        <p className="font-mono text-[11px] font-semibold uppercase tracking-[0.16em] text-blue-700">{project.category}</p>
+        <h3 className="mt-2 text-xl font-bold tracking-tight sm:text-2xl">{project.title}</h3>
+        <p className="mt-3 leading-relaxed text-ink/65">{project.description}</p>
+        <ul className="mt-5 flex flex-wrap gap-2" aria-label="Work involved">
+          {project.deliverables.map((item) => (
+            <li key={item} className="rounded-full bg-blue-50 px-3 py-1 text-xs font-semibold text-blue-900/70">
+              {item}
+            </li>
+          ))}
+        </ul>
+        <a
+          href={project.link}
+          target="_blank"
+          rel="noreferrer"
+          aria-label={`Visit ${project.title} website (opens in a new tab)`}
+          className="mt-6 inline-flex items-center gap-1.5 text-sm font-semibold text-blue-700 transition hover:gap-2.5"
+        >
+          Visit live website <ArrowUpRight className="h-4 w-4" />
+        </a>
+      </div>
+    </article>
   );
 }
 
@@ -278,47 +321,51 @@ export default function Home() {
         {/* ───────────────────────── Work ───────────────────────── */}
         <section id="work" className="scroll-mt-24 bg-[#F1F5FA]">
           <div className="mx-auto max-w-7xl px-5 py-24 sm:px-8">
-            <div className="flex flex-wrap items-end justify-between gap-6">
-              <SectionHeading
-                eyebrow="Selected Work"
-                eyebrowClassName="text-blue-700"
-                accentClassName="text-blue-700"
-                title="Built & updated"
-                accent="WordPress sites"
-                description="Work built around one goal: helping customers understand your business clearly — and reach you with confidence. (Samples below — replaced with real project links in src/data/site.ts.)"
-              />
-              <span data-reveal className="rounded-full border border-amber-300 bg-amber-50 px-4 py-1.5 font-mono text-[11px] font-semibold uppercase tracking-wider text-amber-700">
-                Samples — swap in real projects
-              </span>
-            </div>
+            <SectionHeading
+              eyebrow="Selected Work"
+              eyebrowClassName="text-blue-700"
+              accentClassName="text-blue-700"
+              title="Built & updated"
+              accent="WordPress sites"
+              description="Real websites from my actual WordPress work — sites I built from the ground up, and established sites I update and check regularly so they stay current for customers. Click any project to visit it live."
+            />
 
-            <div className="mt-14 grid gap-8 md:grid-cols-2">
-              {projects.map((project) => (
-                <article
-                  key={project.title}
-                  data-reveal
-                  className="group overflow-hidden rounded-[1.75rem] border border-blue-900/10 bg-white shadow-sm transition duration-300 hover:-translate-y-1.5 hover:shadow-[0_28px_60px_-20px_rgba(30,64,175,0.35)]"
-                >
-                  <BrowserMockup gradient={project.gradient} accent={project.accent} title={project.category} />
-                  <div className="p-6 sm:p-7">
-                    <p className="font-mono text-[11px] font-semibold uppercase tracking-[0.16em] text-blue-700">{project.category}</p>
-                    <h3 className="mt-2 text-xl font-bold tracking-tight sm:text-2xl">{project.title}</h3>
-                    <p className="mt-3 leading-relaxed text-ink/65">{project.description}</p>
-                    <ul className="mt-5 flex flex-wrap gap-2" aria-label="Deliverables">
-                      {project.deliverables.map((item) => (
-                        <li key={item} className="rounded-full bg-blue-50 px-3 py-1 text-xs font-semibold text-blue-900/70">
-                          {item}
-                        </li>
-                      ))}
-                    </ul>
-                    <a
-                      href={project.link}
-                      className="mt-6 inline-flex items-center gap-1.5 text-sm font-semibold text-blue-700 transition hover:gap-2.5"
-                    >
-                      View live project <ArrowUpRight className="h-4 w-4" />
-                    </a>
+            <div className="mt-14 space-y-16">
+              {[
+                {
+                  key: "built" as const,
+                  Icon: Hammer,
+                  tile: "bg-blue-600/10 text-blue-700",
+                  title: "Built with WordPress",
+                  blurb: "Complete websites built from the ground up.",
+                },
+                {
+                  key: "maintained" as const,
+                  Icon: RefreshCw,
+                  tile: "bg-emerald-600/10 text-emerald-700",
+                  title: "Maintain & Update Regularly",
+                  blurb: "Established websites I keep current — updates and regular checks.",
+                },
+              ].map((group) => (
+                <div key={group.key}>
+                  <div data-reveal className="flex flex-wrap items-center gap-4">
+                    <span className={`inline-flex h-11 w-11 items-center justify-center rounded-2xl ${group.tile}`}>
+                      <group.Icon className="h-5 w-5" />
+                    </span>
+                    <div>
+                      <h3 className="text-2xl font-bold tracking-tight">{group.title}</h3>
+                      <p className="text-sm text-ink/60">{group.blurb}</p>
+                    </div>
+                    <span className="ml-auto hidden h-px flex-1 bg-blue-900/10 sm:block" aria-hidden="true" />
                   </div>
-                </article>
+                  <div className="mt-8 grid gap-8 md:grid-cols-2">
+                    {projects
+                      .filter((project) => project.group === group.key)
+                      .map((project) => (
+                        <ProjectCard key={project.domain} project={project} />
+                      ))}
+                  </div>
+                </div>
               ))}
             </div>
           </div>

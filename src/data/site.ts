@@ -46,57 +46,92 @@ export type Project = {
   category: string;
   description: string;
   deliverables: string[];
-  // PLACEHOLDER — replace "#" with the real live/Behance link.
   link: string;
+  domain: string;
+  group: "built" | "maintained";
   gradient: string;
   accent: string;
 };
 
 /**
- * SAMPLE projects written from your real OJT work description.
- * Replace each one with a real project: title, screenshots are
- * styled mockups (add image paths later), and the live link.
+ * REAL projects — websites Samuel built with WordPress, and
+ * established websites he regularly updates and checks.
+ * Card visuals are styled browser mockups; links are live.
  */
 export const projects: Project[] = [
+  // ── Built with WordPress ──
   {
-    title: "Complete Business Website — WordPress Build",
-    category: "WordPress · Whole-site build",
+    title: "NewLife Thrift Shop — Brisbane",
+    category: "WordPress Build · Retail Shop",
     description:
-      "Built from the ground up and structured around how customers actually browse — clear services, easy ways to enquire, and a professional look that builds trust from the first click.",
-    deliverables: ["WordPress setup", "Service pages", "Easy enquiry paths", "Content publishing"],
-    link: "#",
+      "Complete WordPress website for a Brisbane thrift shop — categories, weekly specials, store visit details, and FAQs, so shoppers can plan a visit and discover what's new.",
+    deliverables: ["Full WordPress build", "Category & specials pages", "Visit & contact details"],
+    link: "https://newlifethriftshop.com.au/",
+    domain: "newlifethriftshop.com.au",
+    group: "built",
     gradient: "linear-gradient(135deg,#dbeafe 0%,#e0e7ff 45%,#f5d0fe 100%)",
     accent: "#2545ff",
   },
   {
-    title: "Keeping a Business Website Fresh & Current",
-    category: "WordPress · Content refresh",
+    title: "ITDevWork — Digital Services Company",
+    category: "WordPress Build · IT Services",
     description:
-      "Regular updates that stop a website from going stale — refreshed services, current business information, and tidy pages, because customers quickly notice when a site has been left behind.",
-    deliverables: ["Business info updates", "Fresh page content", "Requested fixes"],
-    link: "#",
+      "Company website presenting website/software development, automation, helpdesk, and staffing services — with clear service pages and an enquiry path that turns visitors into leads.",
+    deliverables: ["Full WordPress build", "Service pages", "Contact enquiry form"],
+    link: "https://itdevwork.com/",
+    domain: "itdevwork.com",
+    group: "built",
+    gradient: "linear-gradient(135deg,#ccfbf1 0%,#a5f3fc 45%,#ddd6fe 100%)",
+    accent: "#0f766e",
+  },
+  // ── Maintain & update regularly ──
+  {
+    title: "beep™ — Transport Payments (PH)",
+    category: "WordPress Updates · Payments & Transport",
+    description:
+      "Regular updates and checks on the beep™ website — promos, news, FAQs, and guides on where to buy, load, and use beep™ cards — kept current for millions of cardholders.",
+    deliverables: ["Content updates", "Promos & news", "Regular site checks"],
+    link: "https://beep.com.ph/",
+    domain: "beep.com.ph",
+    group: "maintained",
     gradient: "linear-gradient(135deg,#fef3c7 0%,#fde68a 40%,#fbcfe8 100%)",
     accent: "#b45309",
   },
   {
-    title: "Live Website Improvements — Done Safely",
-    category: "WordPress · Ongoing support",
+    title: "MotorTrade — Motorcycle Dealer (PH)",
+    category: "WordPress Updates · Motorcycle Retail",
     description:
-      "Requested page and content changes made carefully inside a working website — improving how it reads and sells, without disrupting what customers already rely on.",
-    deliverables: ["Page improvements", "Clearer text", "Layout tidy-ups"],
-    link: "#",
-    gradient: "linear-gradient(135deg,#ccfbf1 0%,#a5f3fc 45%,#ddd6fe 100%)",
-    accent: "#0f766e",
+      "Ongoing updates and checks on a leading Philippine motorcycle dealer site — featured bikes, brands, prices, and promotions kept accurate for buyers comparing their next ride.",
+    deliverables: ["Content updates", "Listing & promo checks", "Page upkeep"],
+    link: "https://motortrade.com.ph/",
+    domain: "motortrade.com.ph",
+    group: "maintained",
+    gradient: "linear-gradient(135deg,#fee2e2 0%,#fecaca 45%,#fde68a 100%)",
+    accent: "#b91c1c",
   },
   {
-    title: "Modern Front-End Portfolio (This Site)",
-    category: "Next.js · Three.js · GSAP",
+    title: "Tapik — NFC Cards & Membership Tech (PH)",
+    category: "WordPress Updates · NFC Technology",
     description:
-      "A fast, premium portfolio built with Next.js, Tailwind CSS, GSAP animation, Lenis smooth scrolling, and an interactive Three.js hero — proof of the modern experience behind every project.",
-    deliverables: ["Next.js + React", "Tailwind CSS", "GSAP + Lenis", "Three.js hero", "Vercel-ready"],
-    link: "#",
-    gradient: "linear-gradient(135deg,#e2e8f0 0%,#bfdbfe 50%,#c7d2fe 100%)",
+      "Updates and checks on Tapik's site for NFC-powered membership and event technology — features, projects, and FAQs refreshed as the platform grows with organizations and universities.",
+    deliverables: ["Content updates", "Project posts", "Regular site checks"],
+    link: "https://tapik.ph/",
+    domain: "tapik.ph",
+    group: "maintained",
+    gradient: "linear-gradient(135deg,#e0e7ff 0%,#c7d2fe 45%,#a5f3fc 100%)",
     accent: "#3730a3",
+  },
+  {
+    title: "AIPVend — Smart Vending (Australia)",
+    category: "WordPress Updates · Smart Retail",
+    description:
+      "Regular updates and checks on an Australian smart-vending company's website — machine platforms, product ranges, and deployment information kept current for business enquiries.",
+    deliverables: ["Content updates", "Product page checks", "Regular site checks"],
+    link: "https://aipvend.com/",
+    domain: "aipvend.com",
+    group: "maintained",
+    gradient: "linear-gradient(135deg,#ffedd5 0%,#fed7aa 45%,#fbcfe8 100%)",
+    accent: "#c2410c",
   },
 ];
 
