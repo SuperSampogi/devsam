@@ -9,7 +9,6 @@ import {
   PhoneCall,
   RefreshCw,
   ShieldCheck,
-  Sparkles,
   Wrench,
 } from "lucide-react";
 import MotionEffects from "@/components/motion-effects";
@@ -189,20 +188,20 @@ export default function Home() {
 
             {/* 3D hero card */}
             <div data-hero className="relative mx-auto w-full max-w-[520px]">
-              <div className="animate-floaty-slow absolute -left-4 top-10 z-20 hidden items-center gap-2 rounded-full border border-ink/10 bg-white px-4 py-2 text-xs font-bold shadow-lg sm:flex">
-                <Globe className="h-3.5 w-3.5 text-accent" /> WordPress
+              <div className="animate-floaty-slow absolute -left-4 top-10 z-20 hidden items-center gap-2 rounded-full border border-sky-900/10 bg-white px-4 py-2 text-xs font-bold shadow-lg sm:flex">
+                <Globe className="h-3.5 w-3.5 text-[#21759b]" /> WordPress Builds
               </div>
               <div className="animate-floaty absolute -right-3 top-1/3 z-20 hidden items-center gap-2 rounded-full border border-ink/10 bg-white px-4 py-2 text-xs font-bold shadow-lg sm:flex">
-                <Sparkles className="h-3.5 w-3.5 text-violet-500" /> GSAP Motion
+                <RefreshCw className="h-3.5 w-3.5 text-teal-600" /> Content Updates
               </div>
               <div className="animate-floaty absolute -left-3 bottom-36 z-20 hidden items-center gap-2 rounded-full border border-ink/10 bg-white px-4 py-2 text-xs font-bold shadow-lg sm:flex" style={{ animationDelay: "1.2s" }}>
-                <Code2 className="h-3.5 w-3.5 text-teal-500" /> Next.js + Tailwind
+                <Wrench className="h-3.5 w-3.5 text-amber-600" /> Site Support &amp; Fixes
               </div>
 
-              <div className="relative h-[460px] overflow-hidden rounded-[2rem] border border-ink/10 bg-gradient-to-br from-white via-blue-50/80 to-violet-50 shadow-[0_32px_80px_-24px_rgba(37,69,255,0.35)] sm:h-[540px]">
+              <div className="relative h-[460px] overflow-hidden rounded-[2rem] border border-sky-900/10 bg-gradient-to-br from-white via-sky-50 to-blue-100/70 shadow-[0_32px_80px_-24px_rgba(33,117,155,0.45)] sm:h-[540px]">
                 <ThreeHero />
-                <p className="absolute left-5 top-5 z-10 font-mono text-[10px] font-semibold uppercase tracking-[0.2em] text-ink/50">
-                  Interactive 3D · Three.js
+                <p className="absolute left-5 top-5 z-10 font-mono text-[10px] font-semibold uppercase tracking-[0.2em] text-[#21759b]">
+                  WordPress · Websites That Work
                 </p>
                 <div className="absolute inset-x-5 bottom-5 z-10 flex items-center gap-4 rounded-2xl border border-white/60 bg-white/75 p-4 shadow-lg backdrop-blur-xl">
                   <Avatar className="h-14 w-14 shrink-0 shadow-md" />
