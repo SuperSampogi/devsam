@@ -19,13 +19,15 @@ export default function Navbar() {
     <header className="fixed inset-x-0 top-0 z-50 border-b border-ink/10 bg-paper/80 backdrop-blur-xl">
       <nav className="mx-auto flex h-[72px] max-w-7xl items-center justify-between px-5 sm:px-8" aria-label="Main">
         <a href="#top" className="flex items-center gap-3" aria-label={`${site.fullName} — home`}>
-          <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-ink font-serif-display text-lg text-white">
-            {site.initials}
+          <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-ink font-mono text-[15px] font-bold text-white shadow-sm" aria-hidden="true">
+            <span className="text-sky-400">{"</>"}</span>
           </span>
           <span className="leading-tight">
-            <span className="block text-[15px] font-bold tracking-tight">{site.firstName} {site.lastName}</span>
-            <span className="block font-mono text-[10px] uppercase tracking-[0.18em] text-ink/55">
-              WordPress Developer
+            <span className="block text-[19px] font-extrabold tracking-tight text-ink">
+              Dev<span className="font-mono font-bold text-accent">{"</>"}</span>Sam<span className="text-accent">.</span>
+            </span>
+            <span className="block font-mono text-[9px] uppercase tracking-[0.18em] text-ink/55">
+              Samuel Demetrio · WordPress Developer
             </span>
           </span>
         </a>
