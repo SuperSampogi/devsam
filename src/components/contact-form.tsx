@@ -47,7 +47,7 @@ export default function ContactForm() {
         <select id="cf-service" value={service} onChange={(e) => setService(e.target.value)} className={inputClass}>
           <option>WordPress website build</option>
           <option>Content / page updates on my existing site</option>
-          <option>Contact info or page corrections</option>
+          <option>Business information or page corrections</option>
           <option>Modern front-end page (Next.js / Tailwind)</option>
           <option>Something else</option>
         </select>
@@ -61,7 +61,7 @@ export default function ContactForm() {
           rows={5}
           value={message}
           onChange={(e) => setMessage(e.target.value)}
-          placeholder="e.g. We have a WordPress site and need our contact details and services page updated…"
+          placeholder="e.g. We need a new services page and our latest promos posted on our WordPress site…"
           className={`${inputClass} resize-y`}
         />
       </div>

@@ -1,12 +1,15 @@
 import {
   ArrowUpRight,
   Briefcase,
+  Check,
   Code2,
   Globe,
   GraduationCap,
   Mail,
   MapPin,
+  PhoneCall,
   RefreshCw,
+  ShieldCheck,
   Sparkles,
   Wrench,
 } from "lucide-react";
@@ -41,6 +44,27 @@ const socialGlyphs: Record<string, string> = {
   facebook: "f",
   instagram: "IG",
 };
+
+const whyCards = [
+  {
+    Icon: ShieldCheck,
+    tile: "bg-emerald-600/10 text-emerald-700",
+    title: "Look credible at first glance",
+    text: "Customers judge a business in seconds. A clean, professional website makes them confident they're in the right place — before they ever pick up the phone.",
+  },
+  {
+    Icon: PhoneCall,
+    tile: "bg-blue-600/10 text-blue-700",
+    title: "Turn visits into inquiries",
+    text: "Clear services and obvious ways to get in touch mean interested visitors actually become calls, messages, and customers — not just another closed tab.",
+  },
+  {
+    Icon: RefreshCw,
+    tile: "bg-amber-600/10 text-amber-700",
+    title: "Stay current, without the stress",
+    text: "New promotion, changed hours, a page that needs rewording? Send me a message and it's handled — you run your business, I keep your website current.",
+  },
+];
 
 const serviceColors: Record<string, { tile: string; dot: string }> = {
   globe: { tile: "bg-blue-600/10 text-blue-700 group-hover:bg-blue-600", dot: "bg-blue-600" },
@@ -139,8 +163,12 @@ export default function Home() {
                 {site.fullName} · {site.degree}
               </p>
 
-              <p data-hero className="mt-6 max-w-xl text-lg leading-relaxed text-ink/70 sm:text-xl">
-                <strong className="font-semibold text-ink">{site.role}</strong> — {site.heroIntro}
+              <p data-hero className="mt-7 max-w-xl text-2xl font-bold leading-snug tracking-tight sm:text-[1.75rem]">
+                {site.heroLead}
+              </p>
+
+              <p data-hero className="mt-4 max-w-xl text-lg leading-relaxed text-ink/70">
+                {site.heroIntro}
               </p>
 
               <div data-hero className="mt-9 flex flex-wrap items-center gap-3">
@@ -154,9 +182,20 @@ export default function Home() {
                   href="#contact"
                   className="inline-flex items-center gap-2 rounded-full border border-ink/15 bg-white/80 px-7 py-3.5 text-sm font-semibold transition hover:-translate-y-0.5 hover:border-accent hover:text-accent"
                 >
-                  <Mail className="h-4 w-4" /> Get in touch
+                  <Mail className="h-4 w-4" /> Start a project
                 </a>
               </div>
+
+              <ul data-hero className="mt-7 space-y-2.5" aria-label="What working with me is like">
+                {site.heroHighlights.map((highlight) => (
+                  <li key={highlight} className="flex items-center gap-2.5 text-sm font-medium text-ink/75">
+                    <span className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-emerald-600/10 text-emerald-700">
+                      <Check className="h-3.5 w-3.5" />
+                    </span>
+                    {highlight}
+                  </li>
+                ))}
+              </ul>
 
               <dl data-hero className="mt-12 grid max-w-xl grid-cols-1 gap-4 border-t border-ink/10 pt-7 sm:grid-cols-3">
                 <div>
@@ -164,8 +203,8 @@ export default function Home() {
                   <dd className="mt-1 text-sm font-semibold leading-snug">BS Information Technology · 2026</dd>
                 </div>
                 <div>
-                  <dt className="font-mono text-[10px] uppercase tracking-[0.16em] text-ink/50">Experience</dt>
-                  <dd className="mt-1 text-sm font-semibold leading-snug">WordPress sites · OJT to present</dd>
+                  <dt className="font-mono text-[10px] uppercase tracking-[0.16em] text-ink/50">What I Do</dt>
+                  <dd className="mt-1 text-sm font-semibold leading-snug">WordPress builds &amp; ongoing updates</dd>
                 </div>
                 <div>
                   <dt className="font-mono text-[10px] uppercase tracking-[0.16em] text-ink/50">This site is built with</dt>
@@ -218,6 +257,35 @@ export default function Home() {
           </div>
         </section>
 
+        {/* ─────────────────── Why hire me / outcomes ─────────────────── */}
+        <section className="bg-white">
+          <div className="mx-auto max-w-7xl px-5 py-20 sm:px-8">
+            <SectionHeading
+              eyebrow="Why Work With Me"
+              eyebrowClassName="text-violet-700"
+              accentClassName="text-violet-700"
+              title="Your website should bring you customers,"
+              accent="not extra work"
+              description="Most business owners don't have time to wrestle with WordPress — and shouldn't have to. Here's what working with me actually gets you:"
+            />
+            <div className="mt-12 grid gap-6 md:grid-cols-3">
+              {whyCards.map(({ Icon, tile, title, text }) => (
+                <article
+                  key={title}
+                  data-reveal
+                  className="rounded-[1.5rem] border border-ink/10 bg-paper p-7 transition duration-300 hover:-translate-y-1.5 hover:shadow-[0_24px_50px_-24px_rgba(16,19,24,0.35)]"
+                >
+                  <span className={`inline-flex h-12 w-12 items-center justify-center rounded-2xl ${tile}`}>
+                    <Icon className="h-6 w-6" />
+                  </span>
+                  <h3 className="mt-5 text-lg font-bold tracking-tight">{title}</h3>
+                  <p className="mt-2.5 text-[15px] leading-relaxed text-ink/65">{text}</p>
+                </article>
+              ))}
+            </div>
+          </div>
+        </section>
+
         {/* ───────────────────────── Work ───────────────────────── */}
         <section id="work" className="scroll-mt-24 bg-[#F1F5FA]">
           <div className="mx-auto max-w-7xl px-5 py-24 sm:px-8">
@@ -228,7 +296,7 @@ export default function Home() {
                 accentClassName="text-blue-700"
                 title="Built & updated"
                 accent="WordPress sites"
-                description="Real descriptions of the work I handled during my OJT and up to today. Replace each sample below with a real project link and screenshot in src/data/site.ts."
+                description="Work built around one goal: helping customers understand your business clearly — and reach you with confidence. (Samples below — replaced with real project links in src/data/site.ts.)"
               />
               <span data-reveal className="rounded-full border border-amber-300 bg-amber-50 px-4 py-1.5 font-mono text-[11px] font-semibold uppercase tracking-wider text-amber-700">
                 Samples — swap in real projects
@@ -276,7 +344,7 @@ export default function Home() {
               accentClassName="text-amber-700"
               title="What I can do"
               accent="for your website"
-              description="Straightforward WordPress help for businesses — new sites built properly, existing sites kept accurate."
+              description="New website or a quick update — straightforward WordPress help, handled carefully and explained clearly, with zero tech jargon."
             />
             <div className="mt-14 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
               {services.map((service) => {
@@ -351,7 +419,7 @@ export default function Home() {
                 accentClassName="text-emerald-700"
                 title="Fresh graduate,"
                 accent="real site experience"
-                description="A 4-year IT degree finished in 2026 — paired with hands-on WordPress work from my OJT that continues to this day. That combination is exactly what small businesses need: someone current, careful, and easy to work with."
+                description="Business owners don't need more tech complexity — they need a website that stays current and trustworthy, handled by someone careful, current, and easy to communicate with. That's exactly the role I take on."
               />
               <div data-reveal className="mt-9 flex flex-wrap gap-3">
                 <span className="inline-flex items-center gap-2 rounded-full bg-emerald-800 px-4 py-2 text-sm font-semibold text-white shadow-sm">
@@ -407,14 +475,16 @@ export default function Home() {
                   working as an <strong className="font-semibold text-ink">Associate Web WordPress Developer</strong>.
                 </p>
                 <p>
-                  During my on-the-job training — and continuing to this day — I&apos;ve handled real WordPress sites:
-                  updating contact information and page content, making requested changes, and building whole websites.
-                  It taught me the thing clients care about most: <em className="font-serif-display text-xl text-ink">details done right.</em>
+                  Most business owners know their website needs attention — but they don&apos;t have time to learn
+                  WordPress, and they shouldn&apos;t have to. During my on-the-job training, and continuing to this day,
+                  I&apos;ve handled real business websites: building complete sites, refreshing pages, and making the
+                  changes owners request. It taught me what clients actually value:{" "}
+                  <em className="font-serif-display text-xl text-ink">a website they can trust — and never have to worry about.</em>
                 </p>
                 <p>
                   Alongside WordPress, I&apos;m building with modern frameworks — Next.js, React, TypeScript, Tailwind CSS,
-                  GSAP and Three.js — so I can deliver websites that are not only accurate, but fast and enjoyable to use.
-                  This portfolio is built with exactly that stack.
+                  GSAP and Three.js — so businesses get a website that not only stays current, but loads fast and feels
+                  premium to use. This portfolio is built with exactly that stack.
                 </p>
               </div>
               <ul data-reveal className="mt-8 grid gap-3 text-[15px] sm:grid-cols-2">
@@ -485,7 +555,7 @@ export default function Home() {
                 eyebrow="Contact"
                 title="Let&apos;s build or update"
                 accent="your website"
-                description="Have a WordPress site that needs changes — or a new website in mind? Send a message and tell me what you need."
+                description="Tell me what your business needs — a new website, or a page that finally needs updating. No pressure, no jargon: just a clear reply with the next steps."
               />
 
               <div data-reveal className="mt-10 space-y-4">
@@ -527,7 +597,7 @@ export default function Home() {
 
             <div data-reveal className="rounded-[1.75rem] border border-ink/10 bg-white p-6 text-ink shadow-[0_28px_70px_-24px_rgba(0,0,0,0.55)] sm:p-9">
               <h3 className="text-xl font-bold tracking-tight">Start a project</h3>
-              <p className="mt-1.5 text-[15px] text-ink/60">Fill this in and it opens a ready-to-send email to me.</p>
+              <p className="mt-1.5 text-[15px] text-ink/60">Tell me a little about your business — this opens a ready-to-send email to me.</p>
               <div className="mt-6">
                 <ContactForm />
               </div>

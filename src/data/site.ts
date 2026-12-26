@@ -16,9 +16,16 @@ export const site = {
   degree: "BS Information Technology",
   graduationDate: "July 15, 2026",
   availability: "Available for WordPress projects",
-  tagline: "Websites businesses can actually rely on.",
+  tagline: "A website that helps your business get found, look credible, and turn visits into inquiries.",
+  heroLead:
+    "I help businesses turn website visitors into real customers.",
   heroIntro:
-    "I build and update WordPress websites — clean content, correct contact details, and pages that are easy to find and easy to use. Built with a modern front-end stack, without breaking what already works.",
+    "I'm Samuel, an Associate WordPress Developer who builds complete websites and keeps business pages fresh, clear, and easy to navigate. You focus on running your business — I handle the website, carefully and without the tech jargon.",
+  heroHighlights: [
+    "Clear communication — no confusing tech talk",
+    "Careful updates on live sites, nothing broken",
+    "Clean, mobile-friendly pages customers enjoy using",
+  ],
   // PLACEHOLDER — replace with your real email:
   email: "hello@samueldemetrio.dev",
   // PLACEHOLDER — replace with your city:
@@ -71,31 +78,31 @@ export type Project = {
  */
 export const projects: Project[] = [
   {
-    title: "Business Website — Full WordPress Build",
+    title: "Complete Business Website — WordPress Build",
     category: "WordPress · Whole-site build",
     description:
-      "Built a complete website from the ground up — page structure, content layout, and contact sections — so the business has a clean, professional home online.",
-    deliverables: ["WordPress setup", "Page layout", "Contact section", "Content publishing"],
+      "Built from the ground up and structured around how customers actually browse — clear services, easy ways to enquire, and a professional look that builds trust from the first click.",
+    deliverables: ["WordPress setup", "Service pages", "Easy enquiry paths", "Content publishing"],
     link: "#",
     gradient: "linear-gradient(135deg,#dbeafe 0%,#e0e7ff 45%,#f5d0fe 100%)",
     accent: "#2545ff",
   },
   {
-    title: "Website Content & Contact Update",
-    category: "WordPress · Content update",
+    title: "Keeping a Business Website Fresh & Current",
+    category: "WordPress · Content refresh",
     description:
-      "Handled day-to-day site changes: updated contact information, refreshed page content, and kept details accurate so customers always reach the right place.",
-    deliverables: ["Contact info updates", "Content editing", "Page fixes"],
+      "Regular updates that stop a website from going stale — refreshed services, current business information, and tidy pages, because customers quickly notice when a site has been left behind.",
+    deliverables: ["Business info updates", "Fresh page content", "Requested fixes"],
     link: "#",
     gradient: "linear-gradient(135deg,#fef3c7 0%,#fde68a 40%,#fbcfe8 100%)",
     accent: "#b45309",
   },
   {
-    title: "Existing Site — Page & Content Changes",
-    category: "WordPress · Maintenance",
+    title: "Live Website Improvements — Done Safely",
+    category: "WordPress · Ongoing support",
     description:
-      "Worked inside a live WordPress site making requested changes to pages and content carefully — keeping the site stable while improving how it reads.",
-    deliverables: ["Page edits", "Text updates", "Layout adjustments"],
+      "Requested page and content changes made carefully inside a working website — improving how it reads and sells, without disrupting what customers already rely on.",
+    deliverables: ["Page improvements", "Clearer text", "Layout tidy-ups"],
     link: "#",
     gradient: "linear-gradient(135deg,#ccfbf1 0%,#a5f3fc 45%,#ddd6fe 100%)",
     accent: "#0f766e",
@@ -104,7 +111,7 @@ export const projects: Project[] = [
     title: "Modern Front-End Portfolio (This Site)",
     category: "Next.js · Three.js · GSAP",
     description:
-      "My own portfolio rebuilt with a modern stack — Next.js, Tailwind CSS, GSAP scroll animation, Lenis smooth scrolling, and an interactive Three.js hero.",
+      "A fast, premium portfolio built with Next.js, Tailwind CSS, GSAP animation, Lenis smooth scrolling, and an interactive Three.js hero — proof of the modern experience behind every project.",
     deliverables: ["Next.js + React", "Tailwind CSS", "GSAP + Lenis", "Three.js hero", "Vercel-ready"],
     link: "#",
     gradient: "linear-gradient(135deg,#e2e8f0 0%,#bfdbfe 50%,#c7d2fe 100%)",
@@ -117,29 +124,29 @@ export const services = [
     icon: "globe",
     title: "WordPress Website Build",
     description:
-      "A complete WordPress website, built from scratch — structured pages, clean layout, and content your visitors can actually find and understand.",
-    points: ["New site builds", "Page structure & layout", "Contact & enquiry sections"],
+      "Your online storefront, built properly from day one — pages organised around your services, so visitors understand what you offer in seconds and know exactly how to reach you.",
+    points: ["Pages structured around your services", "Clear ways for customers to enquire", "A professional first impression"],
   },
   {
     icon: "refresh",
-    title: "Content & Page Updates",
+    title: "Website Updates, Without the Headache",
     description:
-      "Ongoing changes to an existing site: new text, updated details, and page adjustments handled carefully so nothing breaks.",
-    points: ["Contact info updates", "Content refresh", "Page edits & fixes"],
+      "New offer, changed hours, a page that needs rewording — send me the request and consider it handled. Small updates done carefully, so your live site never breaks.",
+    points: ["Up-to-date business information", "Fresh, clearer page content", "Small fixes handled promptly"],
   },
   {
     icon: "wrench",
-    title: "Site Maintenance Support",
+    title: "Ongoing Website Support",
     description:
-      "Reliable day-to-day help keeping a WordPress site accurate and tidy — small changes done promptly, exactly as requested.",
-    points: ["Requested changes", "Accuracy checks", "Content consistency"],
+      "Think of me as your on-call website person: keeping pages current, tidy, and trustworthy — so your business always looks active and professional online.",
+    points: ["Requests handled as promised", "Pages kept current & consistent", "A website that stays trustworthy"],
   },
   {
     icon: "code",
     title: "Modern Front-End Pages",
     description:
-      "Fast, polished pages built with HTML, CSS, JavaScript and modern frameworks like Next.js and Tailwind CSS — like this portfolio.",
-    points: ["Landing pages", "Portfolio sites", "Responsive layouts"],
+      "Fast, polished pages that load beautifully on any device — built with HTML, CSS, JavaScript and modern frameworks like Next.js and Tailwind CSS, just like this portfolio.",
+    points: ["Landing pages that convert attention into action", "Portfolio sites that impress", "Smooth, mobile-friendly layouts"],
   },
 ] as const;
 
@@ -149,9 +156,9 @@ export const skillGroups = [
     badge: "Experience from OJT & current work",
     skills: [
       "WordPress website builds",
-      "WordPress content & page updates",
-      "Contact information updates",
-      "Building a website end-to-end",
+      "Keeping business websites up to date",
+      "Fresh, clear page content",
+      "Building a complete website end-to-end",
       "HTML5",
       "CSS3",
       "JavaScript",
@@ -193,46 +200,46 @@ export const timeline = [
   {
     period: "OJT → Present",
     title: "Associate Web WordPress Developer",
-    text: "During my on-the-job training and up to today: handling WordPress sites — changing contact information and content, making page updates, and building whole websites.",
+    text: "Real-world WordPress work during my OJT and continuing today: building complete websites and keeping business pages current — the day-to-day updates businesses actually need to stay credible online.",
   },
   {
     period: "Today",
     title: "Modern Front-End Upgrade",
-    text: "Expanding into Next.js, React, Tailwind CSS, GSAP and Three.js — the stack powering this portfolio — to offer clients faster, more polished websites.",
+    text: "Now expanding into Next.js, React, Tailwind CSS, GSAP and Three.js — the stack behind this portfolio — so my clients get WordPress reliability plus a faster, more polished web experience.",
   },
 ] as const;
 
 export const processSteps = [
   {
     step: "01",
-    title: "Understand",
-    text: "We talk about your pages, content and goals — for an existing site, exactly what needs to change.",
+    title: "Understand Your Goal",
+    text: "A short conversation about what your website needs to do for your business — and for an existing site, exactly what should change.",
   },
   {
     step: "02",
-    title: "Build / Update",
-    text: "I build the new site or make the updates carefully inside WordPress, keeping everything stable.",
+    title: "Build or Update — Carefully",
+    text: "I build your new site or make the requested updates inside WordPress — carefully, so your live website keeps running smoothly throughout.",
   },
   {
     step: "03",
-    title: "Content Check",
-    text: "Contact details, text and layout are reviewed so every page reads correctly before going live.",
+    title: "Review Together",
+    text: "Before anything goes live, we review the pages together — wording, layout, and business information — so you're proud to share the link.",
   },
   {
     step: "04",
-    title: "Launch & Support",
-    text: "The site goes live, and I'm available for the next content change or page update you need.",
+    title: "Launch & Ongoing Support",
+    text: "Your site goes live — and stays supported. New offer or page change next month? Just send a message.",
   },
 ] as const;
 
 export const faqs = [
   {
     q: "Can you update my existing WordPress website?",
-    a: "Yes — that's core to my experience from my OJT work. I handle content changes, contact information updates, and page adjustments inside live WordPress sites, carefully and accurately.",
+    a: "Absolutely — that's the work I do most. Send me what needs to change (new content, updated business information, a page that needs fixing) and I'll handle it carefully inside your live site, without breaking anything.",
   },
   {
-    q: "Can you build a brand-new website?",
-    a: "Yes. I have built whole websites end-to-end during my training and work so far, and I continue to do so today.",
+    q: "Can you build a brand-new website for my business?",
+    a: "Yes. I've built complete websites end-to-end during my training and work so far — a clean starting point that presents your business professionally and makes it easy for customers to reach you.",
   },
   {
     q: "Which technologies do you work with?",
@@ -240,6 +247,6 @@ export const faqs = [
   },
   {
     q: "How do we start?",
-    a: "Send a message through the contact form below with what your site needs — a new build or a specific update — and I'll reply with next steps.",
+    a: "Send a message through the contact form below telling me what your business needs — a new website or a specific update. No pressure and no jargon: I'll reply with clear next steps.",
   },
 ] as const;
