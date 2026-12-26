@@ -141,25 +141,15 @@ export default function Home() {
 
           <div className="relative mx-auto grid max-w-7xl items-center gap-14 px-5 pb-20 pt-14 sm:px-8 lg:grid-cols-[1.05fr_0.95fr] lg:pb-28 lg:pt-24">
             <div>
-              <p
-                data-hero
-                className="inline-flex items-center gap-2 rounded-full border border-ink/10 bg-white/80 px-4 py-1.5 font-mono text-[11px] font-semibold uppercase tracking-[0.14em] text-ink/70 shadow-sm"
-              >
-                <span className="relative flex h-2 w-2">
-                  <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-75" />
-                  <span className="relative inline-flex h-2 w-2 rounded-full bg-emerald-500" />
-                </span>
-                {site.availability}
+              <p data-hero className="flex items-center gap-3 text-[15px] font-semibold text-ink/75">
+                <span className="h-px w-10 bg-accent" aria-hidden="true" />
+                Hello, I&apos;m a <span className="text-accent">WordPress Developer</span>
               </p>
 
-              <h1 className="mt-7 text-[2.9rem] font-bold leading-[0.98] tracking-tight sm:text-7xl lg:text-[5.2rem]">
-                <span className="block" data-hero>Samuel</span>
-                <span className="block font-serif-display font-normal italic text-accent" data-hero>Demetrio</span>
+              <h1 className="mt-4 whitespace-nowrap text-[2.5rem] font-bold leading-[1.02] tracking-tight sm:text-6xl lg:text-6xl xl:text-[5rem]">
+                <span className="inline-block" data-hero>Samuel</span>{" "}
+                <span className="inline-block font-serif-display font-normal italic text-accent" data-hero>Demetrio</span>
               </h1>
-
-              <p data-hero className="mt-5 font-mono text-xs uppercase tracking-[0.2em] text-ink/55 sm:text-sm">
-                {site.fullName} · {site.degree} · {site.universityShort}
-              </p>
 
               <p data-hero className="mt-7 max-w-xl text-2xl font-bold leading-snug tracking-tight sm:text-[1.75rem]">
                 {site.heroLead}

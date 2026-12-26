@@ -18,7 +18,6 @@ export const site = {
   university: "University of Science and Technology of Southern Philippines",
   universityShort: "USTP",
   graduationDate: "July 15, 2026",
-  availability: "Available for WordPress projects",
   tagline: "A website that helps your business get found, look credible, and turn visits into inquiries.",
   heroLead:
     "I help businesses turn website visitors into real customers.",
