@@ -22,7 +22,7 @@ export const site = {
   heroLead:
     "I help businesses turn website visitors into real customers.",
   heroIntro:
-    "I'm Samuel, an Associate WordPress Developer. I trained through my OJT, then stepped into the professional role after it — and I'm still doing the work today: building complete websites and keeping business pages fresh, clear, and easy to navigate. You focus on running your business — I handle the website, carefully and without the tech jargon.",
+    "I build WordPress websites from the ground up — then maintain and update them so your pages stay current, clear, and easy for customers to navigate. You run your business; I'll handle the website.",
   // PLACEHOLDER — replace with your real email:
   email: "hello@samueldemetrio.dev",
   // PLACEHOLDER — replace with your city:
