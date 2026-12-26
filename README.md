@@ -1,36 +1,60 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Samuel Demetrio — Portfolio
 
-## Getting Started
+Premium light-themed portfolio for **Samuel Ruther Ford T. Demetrio**,
+BS Information Technology (Class of 2026) and Associate WordPress Developer.
 
-First, run the development server:
+Built with **Next.js 16 · React 19 · TypeScript · Tailwind CSS v4 · GSAP +
+ScrollTrigger · Lenis smooth scroll · Three.js (interactive 3D hero) · Lucide icons**,
+ready to deploy on **Vercel**.
+
+## Run it locally
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm install
+npm run dev      # http://localhost:3000
+npm run build    # production build check
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Requires Node.js 18+ (developed on Node 24).
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## ✏️ Make it yours — edit ONE file
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+Almost everything (email, socials, projects, skills, bio details) lives in:
 
-## Learn More
+```
+src/data/site.ts
+```
 
-To learn more about Next.js, take a look at the following resources:
+Replace these placeholders with your real details:
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+| Placeholder | Where |
+|---|---|
+| `hello@samueldemetrio.dev` | Your real email |
+| `Philippines (add your city)` | Your city/location |
+| Social links (`linkedin.com/`, `github.com/`, …) | Your real profile URLs |
+| Sample projects in `projects` | Real project titles, live links, screenshots |
+| `public/avatar.svg` | Replace with your real headshot (save as `public/avatar.jpg`, then set `avatarImage: "/avatar.jpg"` in `site.ts`) |
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## Deploy to Vercel (free)
 
-## Deploy on Vercel
+**Option A — GitHub import (recommended)**
+1. Push this folder to a GitHub repository.
+2. Go to [vercel.com/new](https://vercel.com/new) → import the repo.
+3. Leave defaults (Framework: Next.js) → **Deploy**.
+4. Every `git push` after that redeploys automatically. Add your custom domain under Project → Settings → Domains.
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+**Option B — Vercel CLI**
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+```bash
+npm i -g vercel
+vercel        # first run links the project
+vercel --prod # production deploy
+```
+
+## Tech notes
+
+- `src/components/three-hero.tsx` — Three.js crystal/particles hero. Pauses off-screen, respects `prefers-reduced-motion`, capped pixel ratio for mobile.
+- `src/components/motion-effects.tsx` — Lenis smooth scroll synced with GSAP ScrollTrigger, section reveals, scroll progress bar, smooth anchors.
+- GSAP and Lenis are disabled entirely for reduced-motion users; content stays visible.
+- Contact form composes a `mailto:` email (zero backend needed). To send from the page itself later, swap in Resend or Formspree.
+- Project cards currently use styled CSS mockups — drop real screenshots into `public/` and swap them into `BrowserMockup` when ready.
