@@ -1,3 +1,4 @@
+import Image from "next/image";
 import {
   ArrowUpRight,
   Braces,
@@ -123,30 +124,23 @@ function SectionHeading({
   );
 }
 
-function BrowserMockup({ gradient, accent, title, badge }: { gradient: string; accent: string; title: string; badge?: string }) {
+function ProjectVisual({ project }: { project: (typeof projects)[number] }) {
   return (
-    <div className="relative h-56 overflow-hidden sm:h-64" style={{ background: gradient }} aria-hidden="true">
-      {badge && (
-        <span className="absolute right-4 top-4 z-10 rounded-full bg-white/90 px-3 py-1 font-mono text-[10px] font-bold uppercase tracking-wider text-ink/70 shadow-sm backdrop-blur">
-          {badge}
-        </span>
-      )}
-      <div className="absolute inset-x-6 top-8 rounded-2xl bg-white/90 p-4 shadow-xl backdrop-blur transition duration-500 group-hover:-translate-y-1.5">
-        <div className="mb-3 flex items-center gap-1.5">
-          <span className="h-2.5 w-2.5 rounded-full bg-red-400" />
-          <span className="h-2.5 w-2.5 rounded-full bg-amber-400" />
-          <span className="h-2.5 w-2.5 rounded-full bg-emerald-400" />
-          <span className="ml-3 font-mono text-[10px] uppercase tracking-wider text-ink/40">{title}</span>
-        </div>
-        <div className="h-3.5 w-3/5 rounded-full bg-ink/80" />
-        <div className="mt-2.5 h-2 w-4/5 rounded-full bg-ink/25" />
-        <div className="mt-1.5 h-2 w-2/3 rounded-full bg-ink/25" />
-        <div className="mt-4 flex gap-2">
-          <span className="h-6 w-20 rounded-full" style={{ background: accent }} />
-          <span className="h-6 w-16 rounded-full border border-ink/20 bg-white" />
-        </div>
-      </div>
-      <div className="absolute -bottom-10 -right-6 h-32 w-32 rounded-full bg-white/30 blur-2xl" />
+    <div className="relative h-56 overflow-hidden sm:h-64" style={{ background: project.gradient }}>
+      <Image
+        src={project.image}
+        alt={project.imageAlt}
+        fill
+        sizes="(max-width: 768px) 100vw, 50vw"
+        className="object-cover object-top transition duration-500 group-hover:scale-[1.04]"
+      />
+      <div className="pointer-events-none absolute inset-x-0 bottom-0 h-20 bg-gradient-to-t from-ink/35 to-transparent" aria-hidden="true" />
+      <span className="absolute right-4 top-4 rounded-full bg-white/90 px-3 py-1 font-mono text-[10px] font-bold uppercase tracking-wider text-ink/70 shadow-sm backdrop-blur">
+        {project.group === "built" ? "Built by me" : "Updated by me"}
+      </span>
+      <span className="absolute bottom-4 left-4 rounded-full bg-ink/50 px-3 py-1 font-mono text-[10px] font-semibold tracking-wider text-white backdrop-blur">
+        {project.domain}
+      </span>
     </div>
   );
 }
@@ -157,12 +151,7 @@ function ProjectCard({ project }: { project: (typeof projects)[number] }) {
       data-reveal
       className="group overflow-hidden rounded-[1.75rem] border border-blue-900/10 bg-white shadow-sm transition duration-300 hover:-translate-y-1.5 hover:shadow-[0_28px_60px_-20px_rgba(30,64,175,0.35)]"
     >
-      <BrowserMockup
-        gradient={project.gradient}
-        accent={project.accent}
-        title={project.domain}
-        badge={project.group === "built" ? "Built by me" : "Updated by me"}
-      />
+      <ProjectVisual project={project} />
       <div className="p-6 sm:p-7">
         <p className="font-mono text-[11px] font-semibold uppercase tracking-[0.16em] text-blue-700">{project.category}</p>
         <h3 className="mt-2 text-xl font-bold tracking-tight sm:text-2xl">{project.title}</h3>

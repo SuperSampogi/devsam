@@ -48,6 +48,8 @@ export type Project = {
   deliverables: string[];
   link: string;
   domain: string;
+  image: string;
+  imageAlt: string;
   group: "built" | "maintained";
   gradient: string;
   accent: string;
@@ -56,7 +58,8 @@ export type Project = {
 /**
  * REAL projects — websites Samuel built with WordPress, and
  * established websites he regularly updates and checks.
- * Card visuals are styled browser mockups; links are live.
+ * Card visuals are actual screenshots of the live sites
+ * (public/projects/*.jpg); links open the live websites.
  */
 export const projects: Project[] = [
   // ── Built with WordPress ──
@@ -68,6 +71,8 @@ export const projects: Project[] = [
     deliverables: ["Full WordPress build", "Category & specials pages", "Visit & contact details"],
     link: "https://newlifethriftshop.com.au/",
     domain: "newlifethriftshop.com.au",
+    image: "/projects/newlife-thrift-shop.jpg",
+    imageAlt: "Screenshot of the NewLife Thrift Shop Brisbane homepage",
     group: "built",
     gradient: "linear-gradient(135deg,#dbeafe 0%,#e0e7ff 45%,#f5d0fe 100%)",
     accent: "#2545ff",
@@ -80,6 +85,8 @@ export const projects: Project[] = [
     deliverables: ["Full WordPress build", "Service pages", "Contact enquiry form"],
     link: "https://itdevwork.com/",
     domain: "itdevwork.com",
+    image: "/projects/itdevwork.jpg",
+    imageAlt: "Screenshot of the ITDevWork homepage — Enabling Digital Transformations",
     group: "built",
     gradient: "linear-gradient(135deg,#ccfbf1 0%,#a5f3fc 45%,#ddd6fe 100%)",
     accent: "#0f766e",
@@ -93,6 +100,8 @@ export const projects: Project[] = [
     deliverables: ["Content updates", "Promos & news", "Regular site checks"],
     link: "https://beep.com.ph/",
     domain: "beep.com.ph",
+    image: "/projects/beep.jpg",
+    imageAlt: "Screenshot of the beep card website homepage",
     group: "maintained",
     gradient: "linear-gradient(135deg,#fef3c7 0%,#fde68a 40%,#fbcfe8 100%)",
     accent: "#b45309",
@@ -105,6 +114,8 @@ export const projects: Project[] = [
     deliverables: ["Content updates", "Listing & promo checks", "Page upkeep"],
     link: "https://motortrade.com.ph/",
     domain: "motortrade.com.ph",
+    image: "/projects/motortrade.jpg",
+    imageAlt: "Screenshot of the MotorTrade Philippines homepage",
     group: "maintained",
     gradient: "linear-gradient(135deg,#fee2e2 0%,#fecaca 45%,#fde68a 100%)",
     accent: "#b91c1c",
@@ -117,6 +128,8 @@ export const projects: Project[] = [
     deliverables: ["Content updates", "Project posts", "Regular site checks"],
     link: "https://tapik.ph/",
     domain: "tapik.ph",
+    image: "/projects/tapik.jpg",
+    imageAlt: "Screenshot of the Tapik PH homepage — Advanced NFC Technology ID",
     group: "maintained",
     gradient: "linear-gradient(135deg,#e0e7ff 0%,#c7d2fe 45%,#a5f3fc 100%)",
     accent: "#3730a3",
@@ -129,6 +142,8 @@ export const projects: Project[] = [
     deliverables: ["Content updates", "Product page checks", "Regular site checks"],
     link: "https://aipvend.com/",
     domain: "aipvend.com",
+    image: "/projects/aipvend.jpg",
+    imageAlt: "Screenshot of the AIPVend homepage — AI Powered Vending",
     group: "maintained",
     gradient: "linear-gradient(135deg,#ffedd5 0%,#fed7aa 45%,#fbcfe8 100%)",
     accent: "#c2410c",
