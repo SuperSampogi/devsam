@@ -4,10 +4,9 @@ import { useState } from "react";
 import { site } from "@/data/site";
 
 /**
- * Avatar with graceful fallback: shows the image at
- * site.avatarImage (default /avatar.svg placeholder).
- * Drop a real photo at public/avatar.jpg and set
- * avatarImage to "/avatar.jpg" in src/data/site.ts.
+ * Avatar with graceful fallback: shows Samuel's real portrait
+ * at site.avatarImage (public/avatar.jpg).
+ * To change the photo later, replace that file.
  * If the image ever fails to load, initials are shown instead.
  */
 export default function Avatar({ className = "h-16 w-16" }: { className?: string }) {

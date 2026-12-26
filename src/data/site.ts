@@ -33,10 +33,10 @@ export const site = {
   email: "hello@samueldemetrio.dev",
   // PLACEHOLDER — replace with your city:
   location: "Philippines (add your city)",
-  // Drop a real headshot at public/avatar.jpg and change this to "/avatar.jpg",
-  // or replace public/avatar.svg with your photo later.
-  avatarImage: "/avatar.svg",
-  avatarAlt: "Portrait placeholder for Samuel Ruther Ford T. Demetrio",
+  // Real graduation portrait (public/avatar.jpg). To change it later,
+  // replace that file — the About section and hero avatar update automatically.
+  avatarImage: "/avatar.jpg",
+  avatarAlt: "Samuel Ruther Ford T. Demetrio wearing a cream barong against a blue backdrop",
 };
 
 export const socials = [

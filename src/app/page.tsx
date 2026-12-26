@@ -461,9 +461,6 @@ export default function Home() {
                   </span>
                 </div>
               </div>
-              <p className="mt-3 text-center font-mono text-[11px] text-ink/45">
-                Placeholder portrait — replace public/avatar.svg with your real photo
-              </p>
             </div>
 
             <div>

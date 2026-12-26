@@ -36,7 +36,7 @@ Replace these placeholders with your real details:
 | `Philippines (add your city)` | Your city/location |
 | Social links (`linkedin.com/`, `github.com/`, …) | Your real profile URLs |
 | Sample projects in `projects` | Real project titles, live links, screenshots |
-| `public/avatar.svg` | Replace with your real headshot (save as `public/avatar.jpg`, then set `avatarImage: "/avatar.jpg"` in `site.ts`) |
+| `public/avatar.jpg` | ✅ Real graduation portrait already set — replace this file to change your photo |
 
 ## Deploy to Vercel (free)
 
